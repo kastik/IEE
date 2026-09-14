@@ -43,31 +43,31 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-internal interface DatastoreModule {
+abstract class DatastoreModule {
 
     @Binds
     @Singleton
-    fun bindAuthenticationLocalDataSource(
+    internal abstract fun bindAuthenticationLocalDataSource(
         impl: AuthenticationLocalDataSourceImpl
     ): AuthenticationLocalDataSource
 
     @Binds
     @Singleton
-    fun bindUserPreferencesLocalDataSource(
+    internal abstract fun bindUserPreferencesLocalDataSource(
         impl: PreferencesLocalDataSourceImpl
     ): PreferencesLocalDataSource
 
     @Binds
     @Singleton
-    fun bindUserProfileLocalDataSource(impl: ProfileLocalDataSourceImpl): ProfileLocalDataSource
+    internal abstract fun bindUserProfileLocalDataSource(impl: ProfileLocalDataSourceImpl): ProfileLocalDataSource
 
     @Binds
     @Singleton
-    fun bindSubscribableTagsDataSource(impl: TagsLocalDataSourceImpl): TagsLocalDataSource
+    internal abstract fun bindSubscribableTagsDataSource(impl: TagsLocalDataSourceImpl): TagsLocalDataSource
 
     @Binds
     @Singleton
-    fun bindOnboardLocalDatasource(impl: OnboardLocalDatasourceImpl): OnboardLocalDatasource
+    internal abstract fun bindOnboardLocalDatasource(impl: OnboardLocalDatasourceImpl): OnboardLocalDatasource
 
     companion object {
         @Provides
