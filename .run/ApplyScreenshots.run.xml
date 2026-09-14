@@ -1,0 +1,39 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="ApplyScreenshots" type="GradleRunConfiguration" factoryName="Gradle">
+    <ExternalSystemSettings>
+      <option name="env">
+        <map>
+          <entry key="-Dorg.gradle.isolated-projects" value="false" />
+        </map>
+      </option>
+      <option name="executionName" />
+      <option name="externalProjectPath" value="$PROJECT_DIR$" />
+      <option name="externalSystemIdString" value="GRADLE" />
+      <option name="scriptParameters" value="" />
+      <option name="taskDescriptions">
+        <list />
+      </option>
+      <option name="taskNames">
+        <list>
+          <option value=":feature:auth:updateDebugScreenshotTest" />
+          <option value=":feature:onboard:updateDebugScreenshotTest" />
+          <option value=":feature:licenses:updateDebugScreenshotTest" />
+          <option value=":feature:profile:updateDebugScreenshotTest" />
+          <option value=":feature:settings:updateDebugScreenshotTest" />
+          <option value=":feature:announcement:updateDebugScreenshotTest" />
+          <option value=":feature:home:updateDebugScreenshotTest" />
+          <option value=":feature:search:updateDebugScreenshotTest" />
+        </list>
+      </option>
+      <option name="vmOptions" />
+    </ExternalSystemSettings>
+    <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+    <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+    <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+    <DebugAllEnabled>false</DebugAllEnabled>
+    <RunAsTest>false</RunAsTest>
+    <GradleProfilingDisabled>false</GradleProfilingDisabled>
+    <GradleCoverageDisabled>false</GradleCoverageDisabled>
+    <method v="2" />
+  </configuration>
+</component>
