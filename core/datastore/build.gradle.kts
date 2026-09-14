@@ -21,4 +21,6 @@ dependencies {
     implementation(project(":core:crashlytics"))
 
     testFixturesImplementation(libs.androidx.test.core.ktx)
+    testFixturesImplementation(libs.hilt.android.testing)
+    kspTestFixtures(libs.hilt.android.compiler)
 }
