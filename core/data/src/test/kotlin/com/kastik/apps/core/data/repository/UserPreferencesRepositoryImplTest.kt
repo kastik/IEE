@@ -6,7 +6,7 @@ import com.kastik.apps.core.data.mappers.toSortTypeProto
 import com.kastik.apps.core.data.mappers.toThemeProto
 import com.kastik.apps.core.data.mappers.toTimestamp
 import com.kastik.apps.core.data.mappers.toUserPreferences
-import com.kastik.apps.core.datastore.datasource.FakeUserPreferencesLocalDataSource
+import com.kastik.apps.core.datastore.datasource.FakePreferencesLocalDataSource
 import com.kastik.apps.core.datastore.testdata.baseUserPreferencesProto
 import com.kastik.apps.core.model.aboard.SortType
 import com.kastik.apps.core.model.user.SearchScope
@@ -21,14 +21,14 @@ import org.junit.Test
 class UserPreferencesRepositoryImplTest {
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var preferencesRepositoryImpl: UserPreferencesRepositoryImpl
-    private lateinit var fakeUserPreferencesLocalDataSource: FakeUserPreferencesLocalDataSource
+    private lateinit var fakePreferencesLocalDataSource: FakePreferencesLocalDataSource
 
     @Before
     fun setup() {
-        fakeUserPreferencesLocalDataSource = FakeUserPreferencesLocalDataSource()
+        fakePreferencesLocalDataSource = FakePreferencesLocalDataSource()
         preferencesRepositoryImpl =
             UserPreferencesRepositoryImpl(
-                preferencesLocalDataSource = fakeUserPreferencesLocalDataSource,
+                preferencesLocalDataSource = fakePreferencesLocalDataSource,
                 ioDispatcher = testDispatcher,
             )
     }
@@ -46,7 +46,7 @@ class UserPreferencesRepositoryImplTest {
         runTest(testDispatcher) {
             preferencesRepositoryImpl.setSkippedSignIn(true)
 
-            val userPreferences = fakeUserPreferencesLocalDataSource.userPreferences.value
+            val userPreferences = fakePreferencesLocalDataSource.userPreferences.value
             val result = userPreferences.hasSkippedSignIn
             assertThat(result).isTrue()
         }
@@ -58,7 +58,7 @@ class UserPreferencesRepositoryImplTest {
 
             preferencesRepositoryImpl.setTheme(theme)
 
-            val userPreferences = fakeUserPreferencesLocalDataSource.userPreferences.value
+            val userPreferences = fakePreferencesLocalDataSource.userPreferences.value
             assertThat(userPreferences.theme).isEqualTo(theme.toThemeProto())
         }
 
@@ -67,7 +67,7 @@ class UserPreferencesRepositoryImplTest {
         runTest(testDispatcher) {
             preferencesRepositoryImpl.setDynamicColor(true)
 
-            val userPreferences = fakeUserPreferencesLocalDataSource.userPreferences.value
+            val userPreferences = fakePreferencesLocalDataSource.userPreferences.value
             assertThat(userPreferences.isDynamicColorEnabled).isTrue()
         }
 
@@ -78,7 +78,7 @@ class UserPreferencesRepositoryImplTest {
 
             preferencesRepositoryImpl.setSortType(sortType)
 
-            val userPreferences = fakeUserPreferencesLocalDataSource.userPreferences.value
+            val userPreferences = fakePreferencesLocalDataSource.userPreferences.value
             assertThat(userPreferences.sortType).isEqualTo(sortType.toSortTypeProto())
         }
 
@@ -89,7 +89,7 @@ class UserPreferencesRepositoryImplTest {
 
             preferencesRepositoryImpl.setSearchScope(searchScope)
 
-            val userPreferences = fakeUserPreferencesLocalDataSource.userPreferences.value
+            val userPreferences = fakePreferencesLocalDataSource.userPreferences.value
             assertThat(userPreferences.searchScope).isEqualTo(searchScope.toSearchScopeProto())
         }
 
@@ -98,7 +98,7 @@ class UserPreferencesRepositoryImplTest {
         runTest(testDispatcher) {
             preferencesRepositoryImpl.setForYou(true)
 
-            val userPreferences = fakeUserPreferencesLocalDataSource.userPreferences.value
+            val userPreferences = fakePreferencesLocalDataSource.userPreferences.value
             assertThat(userPreferences.isForYouEnabled).isTrue()
         }
 
@@ -107,7 +107,7 @@ class UserPreferencesRepositoryImplTest {
         runTest(testDispatcher) {
             preferencesRepositoryImpl.setFabFilters(true)
 
-            val userPreferences = fakeUserPreferencesLocalDataSource.userPreferences.value
+            val userPreferences = fakePreferencesLocalDataSource.userPreferences.value
             assertThat(userPreferences.areFabFiltersEnabled).isTrue()
         }
 
@@ -118,7 +118,7 @@ class UserPreferencesRepositoryImplTest {
 
             preferencesRepositoryImpl.setLastCheckTime(now)
 
-            val userPreferences = fakeUserPreferencesLocalDataSource.userPreferences.value
+            val userPreferences = fakePreferencesLocalDataSource.userPreferences.value
             assertThat(userPreferences.lastCheckTime).isEqualTo(now.toTimestamp())
         }
 
@@ -129,7 +129,7 @@ class UserPreferencesRepositoryImplTest {
 
             preferencesRepositoryImpl.setCheckIntervalMinutes(minutes)
 
-            val userPreferences = fakeUserPreferencesLocalDataSource.userPreferences.value
+            val userPreferences = fakePreferencesLocalDataSource.userPreferences.value
             assertThat(userPreferences.checkIntervalMinutes).isEqualTo(minutes)
         }
 
@@ -137,14 +137,14 @@ class UserPreferencesRepositoryImplTest {
     fun increaseImportantEventCountIncrementsLocalDataSourceCounter() =
         runTest(testDispatcher) {
             val initialCount =
-                fakeUserPreferencesLocalDataSource.userPreferences.value.importantEventCount
+                fakePreferencesLocalDataSource.userPreferences.value.importantEventCount
             assertThat(initialCount).isEqualTo(0)
 
             preferencesRepositoryImpl.increaseImportantEventCount()
             preferencesRepositoryImpl.increaseImportantEventCount()
 
             val updatedCount =
-                fakeUserPreferencesLocalDataSource.userPreferences.value.importantEventCount
+                fakePreferencesLocalDataSource.userPreferences.value.importantEventCount
             assertThat(updatedCount).isEqualTo(2)
         }
 
@@ -152,13 +152,13 @@ class UserPreferencesRepositoryImplTest {
     fun resetImportantEventCountResetsLocalDataSourceCounter() =
         runTest(testDispatcher) {
             preferencesRepositoryImpl.increaseImportantEventCount()
-            assertThat(fakeUserPreferencesLocalDataSource.userPreferences.value.importantEventCount)
+            assertThat(fakePreferencesLocalDataSource.userPreferences.value.importantEventCount)
                 .isEqualTo(1)
 
             preferencesRepositoryImpl.resetImportantEventCount()
 
             val updatedCount =
-                fakeUserPreferencesLocalDataSource.userPreferences.value.importantEventCount
+                fakePreferencesLocalDataSource.userPreferences.value.importantEventCount
             assertThat(updatedCount).isEqualTo(0)
         }
 }

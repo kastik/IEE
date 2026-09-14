@@ -7,8 +7,11 @@ import com.kastik.apps.core.datastore.proto.SubscriptionsProto
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import javax.inject.Inject
 
-class FakeTagsLocalDataSource() : TagsLocalDataSource {
+class FakeTagsLocalDataSource @Inject constructor(
+
+) : TagsLocalDataSource {
 
     private val _subscribableTags =
         MutableStateFlow<SubscribableTagsProto>(SubscribableTagsProto.getDefaultInstance())

@@ -8,8 +8,11 @@ import com.kastik.apps.core.datastore.proto.UserPreferencesProto
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import javax.inject.Inject
 
-class FakeUserPreferencesLocalDataSource() : PreferencesLocalDataSource {
+class FakePreferencesLocalDataSource @Inject constructor(
+
+) : PreferencesLocalDataSource {
 
     private val _userPreferences =
         MutableStateFlow<UserPreferencesProto>(UserPreferencesProto.getDefaultInstance())

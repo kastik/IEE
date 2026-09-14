@@ -2,8 +2,11 @@ package com.kastik.apps.core.datastore.datasource
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import javax.inject.Inject
 
-class FakeAuthenticationLocalDataSource() : AuthenticationLocalDataSource {
+class FakeAuthenticationLocalDataSource @Inject constructor(
+
+) : AuthenticationLocalDataSource {
 
     private val _isSignedIn = MutableStateFlow(false)
     private val _aboardToken = MutableStateFlow<String?>(null)
