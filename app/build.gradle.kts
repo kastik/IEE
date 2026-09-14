@@ -18,7 +18,9 @@ configure<ApplicationExtension> {
     defaultConfig {
         applicationId = "com.kastik.apps"
         versionCode = 66
-        versionName = "2.4.11"
+        versionName = "2.5.0"
+
+        testInstrumentationRunner = "com.kastik.apps.IeeTestApplication"
     }
 
     flavorDimensions += BuildDimensions.ENVIRONMENT
@@ -115,8 +117,16 @@ dependencies {
     implementation(libs.androidx.splashscreen)
     implementation(libs.androidx.navigation.compose)
 
+    implementation(libs.androidx.runner)
+
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.navigation.testing)
+
+    androidTestImplementation(libs.hilt.android.testing)
+    kspAndroidTest(libs.hilt.android.testing)
+
+    testImplementation(testFixtures(project(":core:datastore")))
+    androidTestImplementation(testFixtures(project(":core:datastore")))
 }
 
 baselineProfile {
