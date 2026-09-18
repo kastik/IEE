@@ -11,6 +11,10 @@ plugins {
 
 configure<LibraryExtension> {
     namespace = "com.kastik.apps.core.work"
+
+    testFixtures {
+        enable = true
+    }
 }
 
 dependencies {
@@ -20,4 +24,8 @@ dependencies {
     implementation(project(":core:notifications"))
     implementation(libs.androidx.hilt.work)
     implementation(libs.androidx.work.runtime.ktx)
+
+    testFixturesImplementation(project(":core:domain"))
+    testFixturesImplementation(libs.hilt.android.testing)
+    kspTestFixtures(libs.hilt.android.compiler)
 }

@@ -164,6 +164,7 @@ screenshot-validation-api = { group = "com.android.tools.screenshot", name = "sc
 androidx-uiautomator = { group = "androidx.test.uiautomator", name = "uiautomator", version.ref = "uiautomator" }
 androidx-profileinstaller = { group = "androidx.profileinstaller", name = "profileinstaller", version.ref = "profileinstaller" }
 androidx-truth = { group = "androidx.test.ext", name = "truth", version.ref = "androidx-test-core" }
+androidx-work-testing = { module = "androidx.work:work-testing", version.ref = "workRuntimeKtx" }
 
 
 ####### Used in Conventions #######

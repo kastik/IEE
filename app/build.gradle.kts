@@ -127,6 +127,7 @@ dependencies {
 
     testImplementation(testFixtures(project(":core:datastore")))
     androidTestImplementation(testFixtures(project(":core:datastore")))
+    androidTestImplementation(libs.androidx.work.testing)
 }
 
 baselineProfile {
