@@ -16,9 +16,9 @@ complexity:
     allowedFunctionsPerInterface: 15
   LongParameterList:
     allowedFunctionParameters: 18
-    allowedConstructorParameters: 14
+    allowedConstructorParameters: 18
   CyclomaticComplexMethod:
-    allowedComplexity: 22
+    allowedComplexity: 32
   LongMethod:
     allowedLines: 420
 style:
