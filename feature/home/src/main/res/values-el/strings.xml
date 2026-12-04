@@ -24,6 +24,8 @@
 
     <string name="home_feed_label">Αρχική</string>
     <string name="for_you_feed_label">Εγγεγραμμένα</string>
+    <string name="bookmarks_feed_label">Σελιδοδείκτες</string>
+
 
     <string name="tag_chip_label">Ετικέτες</string>
     <string name="author_chip_label">Συγγραφείς</string>

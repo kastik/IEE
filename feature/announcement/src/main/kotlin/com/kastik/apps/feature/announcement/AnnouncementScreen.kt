@@ -2,6 +2,7 @@ package com.kastik.apps.feature.announcement
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -22,6 +23,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Share
@@ -116,8 +119,10 @@ internal fun AnnouncementScreenRoute(
                     shouldShowReviewDialog = state.shouldShowReviewDialog,
                     isSyncing = state.isSyncing,
                     syncError = state.syncErrorMessageResId?.let { stringResource(it) },
+                    isBookmarked = state.isBookmarked,
                     onSuccessfulReview = viewModel::onSuccessfulReview,
                     onAttachmentClick = viewModel::downloadAttachment,
+                    onBookmarkClick = viewModel::onBookmarkClick,
                 )
             }
         }
@@ -137,7 +142,9 @@ private fun AnnouncementScreenSuccess(
     shouldShowReviewDialog: Boolean = false,
     isSyncing: Boolean = false,
     syncError: String? = null,
+    isBookmarked: Boolean = false,
     onSuccessfulReview: () -> Unit = {},
+    onBookmarkClick: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val analytics = LocalAnalytics.current
@@ -209,6 +216,30 @@ private fun AnnouncementScreenSuccess(
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(24.dp),
                 )
+            }
+            IconButton(
+                onClick = onBookmarkClick
+            ) {
+                Crossfade(
+                    isBookmarked
+                ) { isBookmarked ->
+                    when (isBookmarked) {
+                        true -> Icon(
+                            imageVector = Icons.Default.Bookmark,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(24.dp),
+                        )
+
+                        false -> Icon(
+                            imageVector = Icons.Default.BookmarkBorder,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(24.dp),
+                        )
+                    }
+
+                }
             }
         }
 

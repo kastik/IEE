@@ -48,6 +48,7 @@ import com.kastik.apps.core.ui.announcement.AnnouncementCardShimmer
 import com.kastik.apps.core.ui.extensions.toFormattedString
 import com.kastik.apps.core.ui.placeholder.LoadingContent
 import com.kastik.apps.core.ui.placeholder.StatusContent
+import kotlinx.collections.immutable.PersistentList
 import kotlin.time.Clock
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -55,7 +56,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flowOf
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AnnouncementFeed(
     refreshEmptyText: String,
@@ -67,6 +67,7 @@ fun AnnouncementFeed(
     appendErrorRetryText: String,
     endOfPaginationText: String,
     announcements: LazyPagingItems<Announcement>,
+    bookmarkedAnnouncements: PersistentList<Int>,
     modifier: Modifier = Modifier,
     lazyListState: LazyListState = rememberLazyListState(),
     scrollBehavior: SearchBarScrollBehavior =
@@ -215,6 +216,7 @@ fun AnnouncementFeed(
                                 fadeOutSpec = ieeListSpring(),
                                 placementSpec = ieeListSpring(),
                             ),
+                    isBookmarked = bookmarkedAnnouncements.contains(item.id),
                 )
             }
                 ?: AnnouncementCardShimmer(
@@ -401,6 +403,7 @@ private fun AnnouncementFeedPreview() {
     IeePreview {
         AnnouncementFeed(
             announcements = lazyPagingItems,
+            bookmarkedAnnouncements = persistentListOf(sampleAnnouncements.first().id),
             refreshEmptyText = "",
             refreshLoadingText = "",
             refreshErrorText = "",

@@ -9,9 +9,12 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.kastik.apps.core.common.di.MainDispatcher
 import com.kastik.apps.core.domain.service.WorkScheduler
+import com.kastik.apps.core.domain.usecases.AddBookmarkUseCase
 import com.kastik.apps.core.domain.usecases.DownloadAttachmentUseCase
 import com.kastik.apps.core.domain.usecases.GetAnnouncementWithIdUseCase
 import com.kastik.apps.core.domain.usecases.IncreaseImportantEventCountUseCase
+import com.kastik.apps.core.domain.usecases.IsBookmarkedUseCase
+import com.kastik.apps.core.domain.usecases.RemoveBookmarkUseCase
 import com.kastik.apps.core.domain.usecases.ResetImportantEventCountUseCase
 import com.kastik.apps.core.domain.usecases.ShouldShowReviewDialogUseCase
 import com.kastik.apps.core.model.sync.SyncStatus
@@ -36,12 +39,15 @@ internal class AnnouncementViewModel
 @Inject
 constructor(
     savedStateHandle: SavedStateHandle,
+    isBookmarkedUseCase: IsBookmarkedUseCase,
     getAnnouncementWithIdUseCase: GetAnnouncementWithIdUseCase,
     shouldShowReviewDialogUseCase: ShouldShowReviewDialogUseCase,
     private val workScheduler: WorkScheduler,
     private val downloadAttachmentUseCase: DownloadAttachmentUseCase,
     private val increaseImportantEventCountUseCase: IncreaseImportantEventCountUseCase,
     private val resetImportantEventCountUseCase: ResetImportantEventCountUseCase,
+    private val addBookmarkUseCase: AddBookmarkUseCase,
+    private val removeBookmarkUseCase: RemoveBookmarkUseCase,
     @MainDispatcher private val mainDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
     private val args = savedStateHandle.toRoute<AnnouncementRoute>()
@@ -65,13 +71,15 @@ constructor(
                 announcementDataFlow,
                 shouldShowReviewDialogUseCase(),
                 workScheduler.announcementSyncStatus,
-            ) { announcementData, shouldShowReviewDialog, syncState ->
+            isBookmarkedUseCase(args.id)
+            ) { announcementData, shouldShowReviewDialog, syncState, isBookmarked ->
                 when {
                     announcementData != null ->
                         AnnouncementUiState.Success(
                             announcement = announcementData,
                             shouldShowReviewDialog = shouldShowReviewDialog,
                             isSyncing = syncState.isActive,
+                            isBookmarked = isBookmarked,
                             syncErrorMessageResId = syncState.toSyncMessageResId(),
                         )
 
@@ -108,6 +116,19 @@ constructor(
             resetImportantEventCountUseCase()
         }
     }
+
+    fun onBookmarkClick(){
+        viewModelScope.launch {
+            (uiState.value as? AnnouncementUiState.Success)?.let {
+                if(it.isBookmarked){
+                    removeBookmarkUseCase(args.id)
+                }else{
+                    addBookmarkUseCase(args.id)
+                }
+            }
+        }
+    }
+
 }
 
 @StringRes
