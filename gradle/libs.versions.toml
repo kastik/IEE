@@ -10,7 +10,7 @@ kotlinxSerialization = "1.11.0"
 kotlinx-collections = "0.5.2"
 kotlinxDatetime = "0.8.0"
 
-okhttp = "5.5.0"
+okhttp = "5.5.1"
 retrofit = "3.0.0"
 
 hiltAndroid = "2.60.1"
