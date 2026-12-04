@@ -18,9 +18,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,7 +41,6 @@ import com.kastik.apps.core.designsystem.component.IeeTag
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AnnouncementCard(
     modifier: Modifier = Modifier,
@@ -51,6 +52,7 @@ fun AnnouncementCard(
     date: String,
     content: String,
     isPinned: Boolean,
+    isBookmarked: Boolean,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
@@ -81,7 +83,7 @@ fun AnnouncementCard(
             CardDefaults.cardColors(
                 containerColor =
                     if (isPinned) MaterialTheme.colorScheme.surfaceContainerHighest
-                    else MaterialTheme.colorScheme.surfaceContainer
+                    else MaterialTheme.colorScheme.surfaceContainer,
             ),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -103,12 +105,25 @@ fun AnnouncementCard(
             }
 
             Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = AnnotatedString.fromHtml(title.collapseWhitespace()),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = AnnotatedString.fromHtml(title.collapseWhitespace()),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                if (isBookmarked) {
+                    Icon(
+                        imageVector = Icons.Filled.Bookmark,
+                        contentDescription = "",
+                    )
+                }
+            }
 
             Spacer(modifier = Modifier.height(8.dp))
             Text(
@@ -146,6 +161,7 @@ private fun PreviewAnnouncementCard() {
             date = "25-1-2019 08:34",
             content = "The quick brown fox jumps over the lazy dog",
             isPinned = false,
+            isBookmarked = false,
         )
     }
 }
@@ -162,6 +178,7 @@ private fun PreviewPinnedAnnouncementCard() {
             date = "25-1-2019 08:34",
             content = "The quick brown fox jumps over the lazy dog",
             isPinned = true,
+            isBookmarked = true,
         )
     }
 }

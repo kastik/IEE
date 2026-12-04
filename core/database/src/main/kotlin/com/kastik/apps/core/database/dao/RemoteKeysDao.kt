@@ -18,7 +18,7 @@ interface RemoteKeysDao {
     AND bodyQuery = :bodyQuery
     AND authorIds = :authorIds 
     AND tagIds = :tagIds
-"""
+""",
     )
     suspend fun getKeyByAnnouncementId(
         id: Int,
@@ -40,7 +40,7 @@ interface RemoteKeysDao {
         AND bodyQuery = :bodyQuery 
         AND authorIds = :authorIds
         AND tagIds = :tagIds
-    """
+    """,
     )
     suspend fun clearKeys(
         sortType: SortType,

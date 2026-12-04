@@ -75,7 +75,10 @@ internal class AnnouncementDaoTest : MemoryDatabase() {
         val noise = baseAnnouncementEntity.copy(id = 3, title = "Banana", preview = "Nothing")
         announcementDao.upsertAnnouncements(listOf(target, noise))
 
-        val results = announcementDao.getQuickSearchAnnouncements("Apple", SortType.DESC).first()
+        val results =
+            announcementDao
+                .getQuickSearchAnnouncements(titleQuery = "Apple", sortType = SortType.DESC)
+                .first()
 
         assertThat(results).hasSize(1)
         assertThat(results.first().announcement.id).isEqualTo(2)
@@ -87,7 +90,10 @@ internal class AnnouncementDaoTest : MemoryDatabase() {
             baseAnnouncementEntity.copy(id = 2, title = "Nothing", preview = "Contains Apple")
         announcementDao.upsertAnnouncements(target)
 
-        val results = announcementDao.getQuickSearchAnnouncements("Apple", SortType.DESC).first()
+        val results =
+            announcementDao
+                .getQuickSearchAnnouncements(bodyQuery = "Apple", sortType = SortType.DESC)
+                .first()
 
         assertThat(results).hasSize(1)
         assertThat(results.first().announcement.id).isEqualTo(2)
@@ -121,7 +127,7 @@ internal class AnnouncementDaoTest : MemoryDatabase() {
                     key = null,
                     loadSize = 10,
                     placeholdersEnabled = false,
-                )
+                ),
             )
 
         assertThat(loadResult).isInstanceOf(PagingSource.LoadResult.Page::class.java)
@@ -157,7 +163,7 @@ internal class AnnouncementDaoTest : MemoryDatabase() {
                     key = null,
                     loadSize = 10,
                     placeholdersEnabled = false,
-                )
+                ),
             )
 
         val page = loadResult as PagingSource.LoadResult.Page

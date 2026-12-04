@@ -17,6 +17,11 @@ interface AnnouncementRepository {
         authorIds: List<Int> = emptyList(),
     ): Flow<PagingData<Announcement>>
 
+    fun getPagedAnnouncementsByIds(
+        ids: List<Int>,
+        sortType: SortType = SortType.DESC,
+    ): Flow<PagingData<Announcement>>
+
     suspend fun fetchAnnouncements(
         page: Int,
         perPage: Int,
@@ -30,7 +35,8 @@ interface AnnouncementRepository {
 
     fun getAnnouncementsQuickResults(
         sortType: SortType,
-        query: String,
+        titleQuery: String = "",
+        bodyQuery: String = "",
     ): Flow<List<Announcement>>
 
     fun getAnnouncementWithId(id: Int): Flow<Announcement?>
@@ -38,6 +44,8 @@ interface AnnouncementRepository {
     suspend fun getAttachmentUrl(attachmentId: Int): String
 
     suspend fun syncAnnouncementWithId(id: Int): Result<Unit, NetworkError>
+
+    suspend fun syncAnnouncementWithIds(ids: List<Int>): Result<Unit, NetworkError>
 
     suspend fun clearAnnouncementCache()
 }

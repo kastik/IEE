@@ -15,6 +15,7 @@ internal sealed interface AnnouncementUiState {
         val announcement: AnnouncementData,
         val shouldShowReviewDialog: Boolean,
         val isSyncing: Boolean = false,
+        val isBookmarked: Boolean = false,
         @StringRes val syncErrorMessageResId: Int? = null,
     ) : AnnouncementUiState
 

@@ -8,4 +8,5 @@ import kotlinx.serialization.Serializable
 enum class HomeTab {
     HOME,
     FOR_YOU,
+    BOOKMARKS,
 }

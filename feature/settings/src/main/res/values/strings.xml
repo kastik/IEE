@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_feed_options">Feed"</string>
+    <string name="title_bookmarks">Bookmarks</string>
     <string name="title_search_options">Search</string>
     <string name="title_appearance">Appearance</string>
     <string name="title_notifications">Notifications</string>
@@ -47,6 +48,17 @@
     </plurals>
     <string name="announcement_check_interval_minutes">minutes</string>
 
+
+    <string name="clear_bookmarks_label">Clear bookmarks</string>
+    <string name="clear_bookmarks_empty_description">No bookmarked announcements</string>
+    <plurals name="clear_bookmarks_description">
+        <item quantity="one">%d bookmarked announcement</item>
+        <item quantity="other">%d bookmarked announcements</item>
+    </plurals>
+    <string name="clear_bookmarks_dialog_title">Clear bookmarks?</string>
+    <string name="clear_bookmarks_dialog_body">This will remove all of your bookmarked announcements.</string>
+    <string name="clear_bookmarks_dialog_confirm">Clear</string>
+    <string name="clear_bookmarks_dialog_dismiss">Cancel</string>
 
     <string name="about_app_label">About app</string>
     <string name="about_app_description">Version</string>

@@ -21,7 +21,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
@@ -65,11 +64,12 @@ import com.kastik.apps.core.ui.topbar.ActiveFilters
 import com.kastik.apps.core.ui.topbar.SearchBar
 import com.kastik.apps.core.ui.topbar.SearchBarFilters
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.PersistentList
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SearchRoute(
     navigateBack: () -> Unit,
@@ -91,13 +91,14 @@ internal fun SearchRoute(
         quickResults = uiState.quickResults,
         searchBarTextFieldState = textFieldState,
         searchFeedAnnouncements = searchFeedAnnouncements,
+        bookmarkedAnnouncements = uiState.bookmarkedIds,
         navigateBack = navigateBack,
         navigateToAnnouncement = navigateToAnnouncement,
         onSearch = viewModel::onSearch,
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SearchScreen(
     activeFilters: ActiveFilters = ActiveFilters(),
@@ -105,6 +106,7 @@ private fun SearchScreen(
     quickResults: QuickResults = QuickResults(),
     searchBarTextFieldState: TextFieldState = rememberTextFieldState(),
     searchFeedAnnouncements: LazyPagingItems<Announcement>,
+    bookmarkedAnnouncements: PersistentList<Int> = persistentListOf(),
     navigateBack: () -> Unit = {},
     navigateToAnnouncement: (Int) -> Unit = {},
     onSearch: (query: String, tagsId: ImmutableList<Int>, authorIds: ImmutableList<Int>) -> Unit =
@@ -246,6 +248,7 @@ private fun SearchScreen(
                     appendErrorRetryText = stringResource(R.string.action_retry),
                     endOfPaginationText = stringResource(R.string.feed_footer_finished),
                     announcements = searchFeedAnnouncements,
+                    bookmarkedAnnouncements = bookmarkedAnnouncements,
                     lazyListState = lazyListState,
                     scrollBehavior = searchScroll,
                     onAnnouncementClick = { announcementId ->

@@ -37,7 +37,7 @@ private fun StatusContentWithoutActionPreview() {
         StatusContent(
             message = {
                 Text("You have been logged out")
-            }
+            },
         )
     }
 }

@@ -30,39 +30,39 @@ constructor(@ApplicationContext private val context: Context) : NotificationRepo
         val application = context.applicationContext as Application
 
         return callbackFlow {
-                trySend(nm.areNotificationsEnabled())
+            trySend(nm.areNotificationsEnabled())
 
-                val lifecycleCallbacks =
-                    object : Application.ActivityLifecycleCallbacks {
-                        override fun onActivityResumed(activity: Activity) {
-                            trySend(nm.areNotificationsEnabled())
-                        }
-
-                        override fun onActivityCreated(
-                            activity: Activity,
-                            savedInstanceState: Bundle?,
-                        ) = Unit
-
-                        override fun onActivityStarted(activity: Activity) = Unit
-
-                        override fun onActivityPaused(activity: Activity) = Unit
-
-                        override fun onActivityStopped(activity: Activity) = Unit
-
-                        override fun onActivitySaveInstanceState(
-                            activity: Activity,
-                            outState: Bundle,
-                        ) = Unit
-
-                        override fun onActivityDestroyed(activity: Activity) = Unit
+            val lifecycleCallbacks =
+                object : Application.ActivityLifecycleCallbacks {
+                    override fun onActivityResumed(activity: Activity) {
+                        trySend(nm.areNotificationsEnabled())
                     }
 
-                application.registerActivityLifecycleCallbacks(lifecycleCallbacks)
+                    override fun onActivityCreated(
+                        activity: Activity,
+                        savedInstanceState: Bundle?,
+                    ) = Unit
 
-                awaitClose {
-                    application.unregisterActivityLifecycleCallbacks(lifecycleCallbacks)
+                    override fun onActivityStarted(activity: Activity) = Unit
+
+                    override fun onActivityPaused(activity: Activity) = Unit
+
+                    override fun onActivityStopped(activity: Activity) = Unit
+
+                    override fun onActivitySaveInstanceState(
+                        activity: Activity,
+                        outState: Bundle,
+                    ) = Unit
+
+                    override fun onActivityDestroyed(activity: Activity) = Unit
                 }
+
+            application.registerActivityLifecycleCallbacks(lifecycleCallbacks)
+
+            awaitClose {
+                application.unregisterActivityLifecycleCallbacks(lifecycleCallbacks)
             }
+        }
             .distinctUntilChanged()
     }
 }

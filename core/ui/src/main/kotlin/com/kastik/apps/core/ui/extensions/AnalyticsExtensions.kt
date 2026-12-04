@@ -13,7 +13,7 @@ fun Analytics.logAnnouncementShared(announcementId: Int) =
                     Param(paramKeys.itemId, announcementId.toString()),
                     Param(paramKeys.contentType, "announcement"),
                 ),
-        )
+        ),
     )
 
 private fun Analytics.logPreferenceChanged(preferenceName: String, value: String) =
@@ -25,7 +25,7 @@ private fun Analytics.logPreferenceChanged(preferenceName: String, value: String
                     Param(paramKeys.itemId, preferenceName),
                     Param(paramKeys.preferenceValue, value),
                 ),
-        )
+        ),
     )
 
 fun Analytics.logSortTypePreferenceChanged(sortTypeName: String) =
@@ -54,7 +54,7 @@ fun Analytics.logButtonClick(buttonId: String) =
         AnalyticsEvent(
             type = types.buttonClick,
             extras = listOf(Param(paramKeys.itemId, buttonId)),
-        )
+        ),
     )
 
 fun Analytics.logNavigationAction(action: String, destination: String) =
@@ -66,7 +66,7 @@ fun Analytics.logNavigationAction(action: String, destination: String) =
                     Param(paramKeys.contentType, "navigation_$action"),
                     Param(paramKeys.itemId, destination),
                 ),
-        )
+        ),
     )
 
 fun Analytics.logContentLoadState(
@@ -98,7 +98,7 @@ fun Analytics.logItemSelection(itemId: String, category: String) =
                     Param(paramKeys.itemId, itemId),
                     Param(paramKeys.itemCategory, category),
                 ),
-        )
+        ),
     )
 
 fun Analytics.logSheetOpened(sheetName: String) =
@@ -106,7 +106,7 @@ fun Analytics.logSheetOpened(sheetName: String) =
         AnalyticsEvent(
             type = types.bottomSheetOpened,
             extras = listOf(Param(paramKeys.itemId, sheetName)),
-        )
+        ),
     )
 
 fun Analytics.logFiltersApplied(filterCategory: String, appliedIds: List<Int>) =
@@ -118,7 +118,7 @@ fun Analytics.logFiltersApplied(filterCategory: String, appliedIds: List<Int>) =
                     Param(paramKeys.itemCategory, filterCategory),
                     Param(paramKeys.itemId, appliedIds.joinToString(",")),
                 ),
-        )
+        ),
     )
 
 fun Analytics.logUserLogin() = logEvent(AnalyticsEvent(type = types.login))
@@ -146,6 +146,6 @@ fun Analytics.logSearch(
         AnalyticsEvent(
             type = types.search,
             extras = params,
-        )
+        ),
     )
 }

@@ -3,6 +3,8 @@ package com.kastik.apps.feature.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kastik.apps.core.domain.usecases.AreNotificationsAllowedUseCase
+import com.kastik.apps.core.domain.usecases.ClearBookmarkUseCase
+import com.kastik.apps.core.domain.usecases.GetBookmarkUseCase
 import com.kastik.apps.core.domain.usecases.GetUserPreferencesUseCase
 import com.kastik.apps.core.domain.usecases.IncreaseImportantEventCountUseCase
 import com.kastik.apps.core.domain.usecases.IsAnnouncementCheckIntervalAvailableUseCase
@@ -32,6 +34,7 @@ constructor(
     getUserPreferencesUseCase: GetUserPreferencesUseCase,
     areNotificationsAllowedUseCase: AreNotificationsAllowedUseCase,
     isAnnouncementCheckIntervalAvailableUseCase: IsAnnouncementCheckIntervalAvailableUseCase,
+    getBookmarkUseCase: GetBookmarkUseCase,
     private val setSearchScopeUseCase: SetSearchScopeUseCase,
     private val setDynamicColorUseCase: SetDynamicColorUseCase,
     private val setThemeUseCase: SetThemeUseCase,
@@ -40,6 +43,7 @@ constructor(
     private val setFabFiltersEnabledUseCase: SetFabFiltersEnabledUseCase,
     private val increaseImportantEventCountUseCase: IncreaseImportantEventCountUseCase,
     private val setAnnouncementCheckIntervalUseCase: SetAnnouncementCheckIntervalUseCase,
+    private val clearBookmarkUseCase: ClearBookmarkUseCase,
 ) : ViewModel() {
 
     val uiState =
@@ -48,11 +52,13 @@ constructor(
                 isForYouAvailableUseCase(),
                 areNotificationsAllowedUseCase(),
                 isAnnouncementCheckIntervalAvailableUseCase(),
+                getBookmarkUseCase(),
             ) {
                 preferences,
                 isForYouAvailable,
                 areNotificationsAllowed,
-                isAnnouncementCheckIntervalAvailable ->
+                isAnnouncementCheckIntervalAvailable,
+                bookmarkedIds ->
                 SettingsUiState.Success(
                     theme = preferences.theme,
                     sortType = preferences.sortType,
@@ -64,6 +70,7 @@ constructor(
                     isAnnouncementCheckIntervalAvailable = isAnnouncementCheckIntervalAvailable,
                     announcementCheckIntervalMinutes = preferences.checkIntervalMinutes,
                     areNotificationsAllowed = areNotificationsAllowed,
+                    bookmarksCount = bookmarkedIds.size,
                 )
             }
             .stateIn(
@@ -118,6 +125,12 @@ constructor(
         viewModelScope.launch {
             increaseImportantEventCountUseCase()
             setAnnouncementCheckIntervalUseCase(minutes)
+        }
+    }
+
+    fun clearBookmarks() {
+        viewModelScope.launch {
+            clearBookmarkUseCase()
         }
     }
 }

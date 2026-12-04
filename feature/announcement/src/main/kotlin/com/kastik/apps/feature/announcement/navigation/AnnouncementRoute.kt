@@ -28,7 +28,7 @@ fun NavGraphBuilder.announcementScreen() {
             listOf(
                 navDeepLink<AnnouncementRoute>(basePath = "com.kastik.apps://announcement"),
                 navDeepLink<AnnouncementRoute>(
-                    basePath = "https://aboard.iee.ihu.gr/announcements"
+                    basePath = "https://aboard.iee.ihu.gr/announcements",
                 ),
             ),
         enterTransition = { scaleIn() },

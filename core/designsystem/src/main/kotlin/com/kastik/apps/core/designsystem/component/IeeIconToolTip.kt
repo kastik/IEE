@@ -52,7 +52,7 @@ fun IeeIconToolTip(
                     vibrator.performHapticFeedback(HapticFeedbackType.ContextClick)
                     tooltipState.show()
                 }
-            }
+            },
         ) {
             icon()
         }

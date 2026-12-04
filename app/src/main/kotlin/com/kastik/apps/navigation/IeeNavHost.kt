@@ -40,9 +40,9 @@ fun IeeNavHost(
                                 inclusive = true
                             }
                             launchSingleTop = true
-                        }
+                        },
                 )
-            }
+            },
         )
 
         homeScreen(

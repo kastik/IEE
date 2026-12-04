@@ -10,11 +10,14 @@ interface WorkScheduler {
 
     fun scheduleAnnouncementSync(announcementId: Int)
 
+    fun scheduleBookmarksSync()
+
     fun scheduleAnnouncementAlerts(intervalMinutes: Int)
 
     val startupSyncStatus: Flow<SyncStatus>
     val subscribeToTagsSyncStatus: Flow<SyncStatus>
     val announcementSyncStatus: Flow<SyncStatus>
+    val bookmarksSyncStatus: Flow<SyncStatus>
     val announcementAlertsSyncStatus: Flow<SyncStatus>
 
     fun cancelStartupSync()
@@ -22,6 +25,8 @@ interface WorkScheduler {
     fun cancelSubscribeToTags()
 
     fun cancelAnnouncementSync()
+
+    fun cancelBookmarksSync()
 
     fun cancelAnnouncementAlerts()
 }

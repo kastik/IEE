@@ -12,6 +12,8 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import com.kastik.apps.core.crashlytics.Crashlytics
 import com.kastik.apps.core.datastore.datasource.AuthenticationLocalDataSource
 import com.kastik.apps.core.datastore.datasource.AuthenticationLocalDataSourceImpl
+import com.kastik.apps.core.datastore.datasource.BookmarksLocalDatasource
+import com.kastik.apps.core.datastore.datasource.BookmarksLocalDatasourceImpl
 import com.kastik.apps.core.datastore.datasource.OnboardLocalDatasource
 import com.kastik.apps.core.datastore.datasource.OnboardLocalDatasourceImpl
 import com.kastik.apps.core.datastore.datasource.PreferencesLocalDataSource
@@ -23,11 +25,13 @@ import com.kastik.apps.core.datastore.datasource.TagsLocalDataSourceImpl
 import com.kastik.apps.core.datastore.migrations.MigrateExpirationKey
 import com.kastik.apps.core.datastore.migrations.MigrateInterval
 import com.kastik.apps.core.datastore.migrations.MigrateRefreshKey
+import com.kastik.apps.core.datastore.proto.BookmarksProto
 import com.kastik.apps.core.datastore.proto.OnboardStageProto
 import com.kastik.apps.core.datastore.proto.ProfileProto
 import com.kastik.apps.core.datastore.proto.SubscribableTagsProto
 import com.kastik.apps.core.datastore.proto.SubscriptionsProto
 import com.kastik.apps.core.datastore.proto.UserPreferencesProto
+import com.kastik.apps.core.datastore.serializers.BookmarksSerializer
 import com.kastik.apps.core.datastore.serializers.OnboardSerializer
 import com.kastik.apps.core.datastore.serializers.ProfileSerializer
 import com.kastik.apps.core.datastore.serializers.SubscribableTagsSerializer
@@ -48,13 +52,13 @@ internal interface DatastoreModule {
     @Binds
     @Singleton
     fun bindAuthenticationLocalDataSource(
-        impl: AuthenticationLocalDataSourceImpl
+        impl: AuthenticationLocalDataSourceImpl,
     ): AuthenticationLocalDataSource
 
     @Binds
     @Singleton
     fun bindUserPreferencesLocalDataSource(
-        impl: PreferencesLocalDataSourceImpl
+        impl: PreferencesLocalDataSourceImpl,
     ): PreferencesLocalDataSource
 
     @Binds
@@ -68,6 +72,10 @@ internal interface DatastoreModule {
     @Binds
     @Singleton
     fun bindOnboardLocalDatasource(impl: OnboardLocalDatasourceImpl): OnboardLocalDatasource
+
+    @Binds
+    @Singleton
+    fun bindBookmarksLocalDatasource(impl: BookmarksLocalDatasourceImpl): BookmarksLocalDatasource
 
     companion object {
         @Provides
@@ -174,6 +182,23 @@ internal interface DatastoreModule {
                     ReplaceFileCorruptionHandler { exception ->
                         crashlytics.recordException(exception)
                         OnboardSerializer.defaultValue
+                    },
+            )
+
+        @Provides
+        @Singleton
+        @BookmarksDatastore
+        fun provideBookmarksDatastore(
+            crashlytics: Crashlytics,
+            @ApplicationContext context: Context,
+        ): DataStore<BookmarksProto> =
+            DataStoreFactory.create(
+                serializer = BookmarksSerializer,
+                produceFile = { context.dataStoreFile("bookmarks.pb") },
+                corruptionHandler =
+                    ReplaceFileCorruptionHandler { exception ->
+                        crashlytics.recordException(exception)
+                        BookmarksSerializer.defaultValue
                     },
             )
     }

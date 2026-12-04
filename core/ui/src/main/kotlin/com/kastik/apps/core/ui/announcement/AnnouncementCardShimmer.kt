@@ -41,7 +41,7 @@ fun AnnouncementCardShimmer(modifier: Modifier = Modifier) {
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         colors =
             CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
+                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
             ),
     ) {
         Column(Modifier.padding(16.dp)) {
@@ -129,7 +129,7 @@ private fun ShimmerBlock(
             modifier
                 .height(height)
                 .clip(shape)
-                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
+                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)),
     )
 }
 

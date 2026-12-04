@@ -17,22 +17,19 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           java-version: '21'
           distribution: 'jetbrains'
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v5
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Decode Google Services
         env:
           GOOGLE_JSON: ${{ secrets.GOOGLE_SERVICES_FILE }}
         run: echo "$GOOGLE_JSON" > app/google-services.json
-
-      - name: Make gradlew executable
-        run: chmod +x gradlew
 
       - name: Run Detekt Check
         run: ./gradlew detektMain
@@ -48,17 +45,14 @@ jobs:
         uses: bufbuild/buf-setup-action@v1
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           java-version: '21'
           distribution: 'jetbrains'
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v5
-
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Run Spotless Check
         run: ./gradlew spotlessCheck
@@ -71,22 +65,19 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           java-version: '21'
           distribution: 'jetbrains'
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v5
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Decode Google Services
         env:
           GOOGLE_JSON: ${{ secrets.GOOGLE_SERVICES_FILE }}
         run: echo "$GOOGLE_JSON" > app/google-services.json
-
-      - name: Make gradlew executable
-        run: chmod +x gradlew
 
       - name: Run Android Lint
         run: ./gradlew lint
@@ -99,17 +90,14 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           java-version: '21'
           distribution: 'jetbrains'
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v5
-
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Run Unit Tests
         run: ./gradlew :core:data:testProductionDebugUnitTest :core:database:testDebugUnitTest :core:network:testProductionDebugUnitTest
@@ -122,17 +110,14 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           java-version: '21'
           distribution: 'jetbrains'
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v5
-
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Run Screenshot Tests
         run: ./gradlew -Dorg.gradle.isolated-projects=false :feature:auth:validateDebugScreenshotTest :feature:onboard:validateDebugScreenshotTest :feature:licenses:validateDebugScreenshotTest :feature:profile:validateDebugScreenshotTest :feature:settings:validateDebugScreenshotTest :feature:announcement:validateDebugScreenshotTest :feature:home:validateDebugScreenshotTest :feature:search:validateDebugScreenshotTest
@@ -145,17 +130,14 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           java-version: '21'
           distribution: 'jetbrains'
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v5
-
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Decode Google Services
         env:

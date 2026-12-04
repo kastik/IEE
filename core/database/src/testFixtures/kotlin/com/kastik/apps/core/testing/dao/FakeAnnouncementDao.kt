@@ -75,17 +75,15 @@ class FakeAnnouncementDao : AnnouncementDao {
     }
 
     override fun getQuickSearchAnnouncements(
-        query: String,
+        titleQuery: String,
+        bodyQuery: String,
         sortType: SortType,
     ): Flow<List<AnnouncementPreviewRelation>> {
         return announcementsFlow.map { announcements ->
             announcements
                 .filter {
-                    it.title.contains(query, ignoreCase = true) ||
-                        it.preview.contains(
-                            query,
-                            ignoreCase = true,
-                        )
+                    (titleQuery.isEmpty() || it.title.contains(titleQuery, ignoreCase = true)) &&
+                        (bodyQuery.isEmpty() || it.preview.contains(bodyQuery, ignoreCase = true))
                 }
                 .let { sortAnnouncements(it, sortType) }
                 .map { mapToPreviewRelation(it) }
@@ -112,6 +110,17 @@ class FakeAnnouncementDao : AnnouncementDao {
                 .map { it.announcementId }
 
         val filteredAnnouncements = announcementsFlow.value.filter { it.id in validAnnouncementIds }
+        val sortedAnnouncements = sortAnnouncements(filteredAnnouncements, sortType)
+        val relations = sortedAnnouncements.map { mapToPreviewRelation(it) }
+
+        return FakePagingSource(relations)
+    }
+
+    override fun getPagedAnnouncementsByIds(
+        ids: Set<Int>,
+        sortType: SortType,
+    ): PagingSource<Int, AnnouncementPreviewRelation> {
+        val filteredAnnouncements = announcementsFlow.value.filter { it.id in ids }
         val sortedAnnouncements = sortAnnouncements(filteredAnnouncements, sortType)
         val relations = sortedAnnouncements.map { mapToPreviewRelation(it) }
 
@@ -156,7 +165,7 @@ class FakeAnnouncementDao : AnnouncementDao {
             SortType.Priority ->
                 list.sortedWith(
                     compareByDescending<AnnouncementEntity> { it.isPinned }
-                        .thenByDescending { it.updatedAt }
+                        .thenByDescending { it.updatedAt },
                 )
 
             SortType.DESC -> list.sortedByDescending { it.updatedAt }
@@ -165,7 +174,7 @@ class FakeAnnouncementDao : AnnouncementDao {
     }
 
     private fun mapToPreviewRelation(
-        announcement: AnnouncementEntity
+        announcement: AnnouncementEntity,
     ): AnnouncementPreviewRelation {
         val author =
             fakeAuthors.find { it.id == announcement.authorId }

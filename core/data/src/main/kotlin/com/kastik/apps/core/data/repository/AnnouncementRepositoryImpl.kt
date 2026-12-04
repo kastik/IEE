@@ -23,15 +23,23 @@ import com.kastik.apps.core.database.db.AppDatabase
 import com.kastik.apps.core.domain.repository.AnnouncementRepository
 import com.kastik.apps.core.model.aboard.Announcement
 import com.kastik.apps.core.model.aboard.SortType
+import com.kastik.apps.core.model.error.NetworkError
 import com.kastik.apps.core.model.result.Result
 import com.kastik.apps.core.network.datasource.AnnouncementRemoteDataSource
+import com.kastik.apps.core.network.model.common.PagedResponseDto
+import com.kastik.apps.core.network.model.response.AnnouncementDto
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Instant
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -94,6 +102,28 @@ constructor(
                 pagingData.map { it.toAnnouncement() }
             }
 
+    override fun getPagedAnnouncementsByIds(
+        ids: List<Int>,
+        sortType: SortType,
+    ) =
+        Pager(
+                config =
+                    PagingConfig(
+                        pageSize = 20,
+                        enablePlaceholders = false,
+                    ),
+                pagingSourceFactory = {
+                    announcementLocalDataSource.getPagedAnnouncementsByIds(
+                        ids = ids.toSet(),
+                        sortType = sortType,
+                    )
+                },
+            )
+            .flow
+            .map { pagingData ->
+                pagingData.map { it.toAnnouncement() }
+            }
+
     override suspend fun fetchAnnouncements(
         page: Int,
         perPage: Int,
@@ -122,7 +152,7 @@ constructor(
                         updatedAfter = greekLocalTime,
                     )
                     .data
-                    .map { it.toAnnouncement() }
+                    .map { it.toAnnouncement() },
             )
         } catch (e: CancellationException) {
             throw e
@@ -132,16 +162,73 @@ constructor(
 
     override fun getAnnouncementsQuickResults(
         sortType: SortType,
-        query: String,
-    ): Flow<List<Announcement>> {
-        return announcementLocalDataSource
-            .getQuickSearchAnnouncements(
-                sortType = sortType,
-                query = query,
-            )
-            .map { entities ->
-                entities.map { it.toAnnouncement() }
+        titleQuery: String,
+        bodyQuery: String,
+    ): Flow<List<Announcement>> = flow {
+        emitAll(
+            announcementLocalDataSource
+                .getQuickSearchAnnouncements(
+                    sortType = sortType,
+                    titleQuery = titleQuery,
+                    bodyQuery = bodyQuery,
+                )
+                .map { entities ->
+                    entities.map { it.toAnnouncement() }
+                },
+        )
+    }
+        .onStart {
+            if (titleQuery.isNotBlank() || bodyQuery.isNotBlank()) {
+                try {
+                    val response =
+                        announcementRemoteDataSource.fetchPagedAnnouncements(
+                            page = 1,
+                            perPage = 5,
+                            title = titleQuery,
+                            body = bodyQuery,
+                            sortBy = sortType,
+                        )
+                    savePagedAnnouncementsToDb(response)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    crashlytics.recordException(e)
+                }
             }
+        }
+
+    private suspend fun savePagedAnnouncementsToDb(dto: PagedResponseDto<AnnouncementDto>) {
+        database.withTransaction {
+            val mappedAuthors =
+                dto.data.map { announcementsDto -> announcementsDto.author.toAuthorEntity() }
+            authorLocalDataSource.insertOrIgnoreAuthors(mappedAuthors)
+
+            val mappedAnnouncements =
+                dto.data.map { announcementsDto -> announcementsDto.toAnnouncementEntity() }
+            announcementLocalDataSource.upsertAnnouncements(mappedAnnouncements)
+
+            val mappedBodies =
+                dto.data.map { announcementsDto ->
+                    announcementsDto.extractImages(base64ImageExtractor).toBodyEntity()
+                }
+            announcementLocalDataSource.upsertBodies(mappedBodies)
+
+            val mappedAttachments =
+                dto.data.flatMap { announcementsDto ->
+                    announcementsDto.attachments.map { it.toAttachmentEntity() }
+                }
+            announcementLocalDataSource.upsertAttachments(mappedAttachments)
+
+            val mappedTags =
+                dto.data.flatMap { announcementsDto ->
+                    announcementsDto.tags.map { tags -> tags.toTagEntity() }
+                }
+            tagsLocalDataSource.upsertTags(mappedTags)
+
+            val mappedTagCrossRefs =
+                dto.data.flatMap { announcementsDto -> announcementsDto.toTagCrossRefs() }
+            announcementLocalDataSource.upsertTagCrossRefs(mappedTagCrossRefs)
+        }
     }
 
     override suspend fun syncAnnouncementWithId(id: Int) =
@@ -160,13 +247,20 @@ constructor(
 
                     announcementLocalDataSource.upsertTagCrossRefs(remote.toTagCrossRefs())
                     announcementLocalDataSource.upsertBodies(
-                        remote.extractImages(base64ImageExtractor).toBodyEntity()
+                        remote.extractImages(base64ImageExtractor).toBodyEntity(),
                     )
                     announcementLocalDataSource.upsertAttachments(
-                        remote.attachments.map { it.toAttachmentEntity() }
+                        remote.attachments.map { it.toAttachmentEntity() },
                     )
                 }
             }
+        }
+
+    override suspend fun syncAnnouncementWithIds(ids: List<Int>): Result<Unit, NetworkError> =
+        withContext(ioDispatcher) {
+            ids.map { id -> async { syncAnnouncementWithId(id) } }
+                .awaitAll()
+                .firstOrNull { it is Result.Error } ?: Result.Success(Unit)
         }
 
     override fun getAnnouncementWithId(id: Int): Flow<Announcement?> {
