@@ -221,9 +221,9 @@ private fun AnnouncementScreenSuccess(
                 onClick = onBookmarkClick,
             ) {
                 Crossfade(
-                    isBookmarked,
-                ) { isBookmarked ->
-                    when (isBookmarked) {
+                    targetState = isBookmarked,
+                ) { bookmarked ->
+                    when (bookmarked) {
                         true ->
                             Icon(
                                 imageVector = Icons.Default.Bookmark,
