@@ -1,44 +1,42 @@
 [versions]
 
-agp = "9.4.0"
+agp = "9.5.3"
 ksp = "2.3.9"
 
-kotlin = "2.4.20"
-coreKtx = "1.19.0"
+kotlin = "2.5.0"
+coreKtx = "1.19.1"
 coroutines = "1.11.0"
-kotlinxSerialization = "1.11.0"
+kotlinxSerialization = "1.13.0"
 kotlinx-collections = "0.5.2"
 kotlinxDatetime = "0.8.0"
 
-okhttp = "5.5.0"
+okhttp = "5.5.1"
 retrofit = "3.0.0"
 
-hiltAndroid = "2.60.1"
+hiltAndroid = "2.61"
 hiltCompiler = "1.4.0"
 
 activity = "1.13.0"
-lifecycle = "2.11.0"
+lifecycle = "2.11.1"
 
-workRuntimeKtx = "2.11.2"
+workRuntimeKtx = "2.12.0"
 
-material3 = "1.5.0-alpha28"
-composeBom = "2026.09.00"
+material3 = "1.5.0"
+composeBom = "2026.12.00"
 activityCompose = "1.13.0"
 navigation = "2.9.8"
 hiltNavigationCompose = "1.4.0"
 accompanistPermissions = "0.37.3"
 splashScreen = "1.2.0"
-composeStabilityAnalyzer = "0.13.0"
-
 
 
 room = "2.8.5"
-paging = "3.5.1"
+paging = "3.5.3"
 
-protobuf = "4.36.1"
-protobufPlugin = "0.10.0"
+protobuf = "4.36.2"
+protobufPlugin = "0.10.1"
 
-datastore = "1.2.1"
+datastore = "1.3.0"
 
 
 
@@ -47,19 +45,19 @@ androidx-test-core = "1.7.0"
 junitPlatformSuiteEngine = "6.1.3"
 leakCanary = "2.14"
 
-mockk = "1.14.11"
-robolectric = "4.16.1"
+mockk = "1.14.13"
+robolectric = "4.18.1"
 espressoCore = "3.7.0"
 
 screenshot = "0.0.1-alpha16"
-uiautomator = "2.4.0"
+uiautomator = "2.4.1"
 profileinstaller = "1.4.1"
 androidx-macro-benchmark = "1.5.0"
 
 
 
-gms = "4.5.0"
-firebase-bom = "34.19.0"
+gms = "4.6.0"
+firebase-bom = "35.2.0"
 crashlyticsGradle = "3.0.8"
 performanceGradle = "2.0.2"
 
@@ -68,12 +66,12 @@ play-core = "2.0.2"
 appcompat = "1.8.0"
 material = "1.14.0"
 
-coilCompose = "3.6.2"
-aboutLibraries = "15.2.0"
+coilCompose = "3.6.3"
+aboutLibraries = "15.3.0"
 
 
-spotless = "8.10.2"
-detekt = "2.0.0-alpha.6"
+spotless = "8.12.0"
+detekt = "2.0.0-alpha.7"
 
 
 [libraries]
@@ -223,7 +221,6 @@ performance-gradlePlugin = { id = "com.google.firebase.firebase-perf", version.r
 baselineprofile = { id = "androidx.baselineprofile", version.ref = "androidx-macro-benchmark" }
 android-test = { id = "com.android.test", version.ref = "agp" }
 aboutLibraries = { id = "com.mikepenz.aboutlibraries.plugin.android", version.ref = "aboutLibraries" }
-stability-analyzer = { id = "com.github.skydoves.compose.stability.analyzer", version.ref = "composeStabilityAnalyzer" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
 screenshot = { id = "com.android.compose.screenshot", version.ref = "screenshot" }
