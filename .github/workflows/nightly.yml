@@ -30,9 +30,6 @@ jobs:
           GOOGLE_JSON: ${{ secrets.GOOGLE_SERVICES_FILE }}
         run: echo "$GOOGLE_JSON" > app/google-services.json
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-
       - name: Run Detekt Check
         run: ./gradlew detektMain
 
@@ -56,9 +53,6 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
-
-      - name: Make gradlew executable
-        run: chmod +x gradlew
 
       - name: Run Spotless Check
         run: ./gradlew spotlessCheck
@@ -86,9 +80,6 @@ jobs:
           GOOGLE_JSON: ${{ secrets.GOOGLE_SERVICES_FILE }}
         run: echo "$GOOGLE_JSON" > app/google-services.json
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-
       - name: Run Android Lint
         run: ./gradlew lint
 
@@ -111,9 +102,6 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-
       - name: Run Unit Tests
         run: ./gradlew :core:data:testProductionDebugUnitTest :core:database:testDebugUnitTest :core:network:testProductionDebugUnitTest
 
@@ -135,9 +123,6 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-
       - name: Run Screenshot Tests
         run: ./gradlew -Dorg.gradle.isolated-projects=false :feature:auth:validateDebugScreenshotTest :feature:onboard:validateDebugScreenshotTest :feature:licenses:validateDebugScreenshotTest :feature:profile:validateDebugScreenshotTest :feature:settings:validateDebugScreenshotTest :feature:announcement:validateDebugScreenshotTest :feature:home:validateDebugScreenshotTest :feature:search:validateDebugScreenshotTest
 
@@ -157,9 +142,6 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
-
-      - name: Make gradlew executable
-        run: chmod +x gradlew
 
       - name: Decode Google Services
         env:
