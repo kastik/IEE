@@ -165,7 +165,7 @@ private fun OnboardPreferencesFeedFeatures(
             subtitle =
                 stringResource(
                     if (isForYouAvailable) R.string.preferences_feed_foryou_body_available
-                    else R.string.preferences_feed_foryou_body_unavailable
+                    else R.string.preferences_feed_foryou_body_unavailable,
                 ),
             checked = isForYouEnabled,
             enabled = isForYouAvailable,

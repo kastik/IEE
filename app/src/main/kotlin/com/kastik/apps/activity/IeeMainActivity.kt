@@ -62,7 +62,7 @@ class IeeMainActivity : ComponentActivity() {
                         ) {
                             IeeNavHost(
                                 hasFinishedOnboarding =
-                                    state.hasFinishedOnboarding || skipOnboardingForBenchmark
+                                    state.hasFinishedOnboarding || skipOnboardingForBenchmark,
                             )
                         }
                     }

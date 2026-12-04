@@ -195,13 +195,13 @@ private fun SettingsScreenSuccess(
                 shape = RoundedCornerShape(size = 20.dp),
                 colors =
                     CardDefaults.elevatedCardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
                     ),
             ) {
                 Column {
                     Column(
                         modifier =
-                            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp)
+                            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
                     ) {
                         Text(
                             text = stringResource(R.string.sort_by_label),
@@ -264,11 +264,12 @@ private fun SettingsScreenSuccess(
                 shape = RoundedCornerShape(size = 20.dp),
                 colors =
                     CardDefaults.elevatedCardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
                     ),
             ) {
                 Column(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp)
+                    modifier =
+                        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -333,13 +334,13 @@ private fun SettingsScreenSuccess(
                 shape = RoundedCornerShape(size = 20.dp),
                 colors =
                     CardDefaults.elevatedCardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
                     ),
             ) {
                 Column {
                     Column(
                         modifier =
-                            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp)
+                            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
                     ) {
                         Text(
                             text = stringResource(R.string.theme_label),
@@ -389,7 +390,7 @@ private fun SettingsScreenSuccess(
                 shape = RoundedCornerShape(20.dp),
                 colors =
                     CardDefaults.elevatedCardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
                     ),
             ) {
                 Column {
@@ -416,7 +417,7 @@ private fun SettingsScreenSuccess(
                         description =
                             if (!isAnnouncementCheckIntervalAvailable)
                                 stringResource(
-                                    R.string.announcement_check_interval_unavailable_description
+                                    R.string.announcement_check_interval_unavailable_description,
                                 )
                             else null,
                         tooltipEnabled = isAnnouncementCheckIntervalAvailable,
@@ -443,7 +444,7 @@ private fun SettingsScreenSuccess(
                 shape = RoundedCornerShape(20.dp),
                 colors =
                     CardDefaults.elevatedCardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
                     ),
             ) {
                 Column {
@@ -469,7 +470,7 @@ private fun SettingsScreenSuccess(
                         onClick = {
                             analytics.logButtonClick("discord_channel")
                             context.launchUrl(
-                                "https://discord.com/channels/693584494862794822/1473065482058993765"
+                                "https://discord.com/channels/693584494862794822/1473065482058993765",
                             )
                         },
                     )

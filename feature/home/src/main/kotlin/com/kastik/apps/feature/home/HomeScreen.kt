@@ -268,7 +268,7 @@ private fun HomeScreen(
                                         analytics.logButtonClick("toolbar_tags")
                                         analytics.logSheetOpened("tags_sheet")
                                         showTagSheet.value = true
-                                    }
+                                    },
                                 ) {
                                     Icon(Icons.Filled.Tag, "Filter")
                                 }
@@ -278,7 +278,7 @@ private fun HomeScreen(
                                         analytics.logButtonClick("toolbar_authors")
                                         analytics.logSheetOpened("authors_sheet")
                                         showAuthorSheet.value = true
-                                    }
+                                    },
                                 ) {
                                     Icon(Icons.Filled.Person, "Filter")
                                 }
@@ -425,7 +425,7 @@ private fun HomeScreen(
                                 analytics.logButtonClick("sign_in_icon")
                                 context.launchSignIn()
                             }
-                        }
+                        },
                     ) {
                         Icon(
                             Icons.Default.AccountCircle,
@@ -439,7 +439,7 @@ private fun HomeScreen(
                         onClick = {
                             analytics.logButtonClick("settings_icon")
                             navigateToSettings()
-                        }
+                        },
                     ) {
                         Icon(
                             Icons.Default.Settings,
@@ -545,7 +545,7 @@ private fun HomeScreen(
                                     },
                                     contentPadding =
                                         PaddingValues(
-                                            bottom = paddingValues.calculateBottomPadding()
+                                            bottom = paddingValues.calculateBottomPadding(),
                                         ),
                                 )
                             },

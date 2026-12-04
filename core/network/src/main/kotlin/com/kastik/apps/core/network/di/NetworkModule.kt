@@ -49,30 +49,30 @@ internal interface NetworkModule {
     @Binds
     @Singleton
     fun bindAuthenticationRemoteDataSource(
-        authenticationRemoteDataSourceImpl: AuthenticationRemoteDataSourceImpl
+        authenticationRemoteDataSourceImpl: AuthenticationRemoteDataSourceImpl,
     ): AuthenticationRemoteDataSource
 
     @Binds
     @Singleton
     fun bindTagsRemoteDataSource(
-        tagsRemoteDataSourceImpl: TagsRemoteDataSourceImpl
+        tagsRemoteDataSourceImpl: TagsRemoteDataSourceImpl,
     ): TagsRemoteDataSource
 
     @Binds
     @Singleton
     fun bindAuthorRemoteDataSource(
-        authorRemoteDataSourceImpl: AuthorRemoteDataSourceImpl
+        authorRemoteDataSourceImpl: AuthorRemoteDataSourceImpl,
     ): AuthorRemoteDataSource
 
     @Binds
     @Singleton
     fun bindProfileRemoteDataSource(
-        profileRemoteDataSourceImpl: ProfileRemoteDataSourceImpl
+        profileRemoteDataSourceImpl: ProfileRemoteDataSourceImpl,
     ): ProfileRemoteDataSource
 
     @Binds
     @Singleton
     fun bindAnnouncementRemoteDataSource(
-        announcementRemoteDataSourceImpl: AnnouncementRemoteDataSourceImpl
+        announcementRemoteDataSourceImpl: AnnouncementRemoteDataSourceImpl,
     ): AnnouncementRemoteDataSource
 }

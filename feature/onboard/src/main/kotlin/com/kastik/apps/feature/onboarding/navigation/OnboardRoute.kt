@@ -16,7 +16,7 @@ import kotlinx.serialization.Serializable
 fun NavController.navigateToOnboard(
     navOptions: NavOptions = navOptions {
         launchSingleTop = true
-    }
+    },
 ) = navigate(route = OnboardRoute, navOptions)
 
 fun NavGraphBuilder.onboardScreen(onFinish: () -> Unit) {

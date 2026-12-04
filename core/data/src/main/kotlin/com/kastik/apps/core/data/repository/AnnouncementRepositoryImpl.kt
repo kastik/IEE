@@ -122,7 +122,7 @@ constructor(
                         updatedAfter = greekLocalTime,
                     )
                     .data
-                    .map { it.toAnnouncement() }
+                    .map { it.toAnnouncement() },
             )
         } catch (e: CancellationException) {
             throw e
@@ -160,10 +160,10 @@ constructor(
 
                     announcementLocalDataSource.upsertTagCrossRefs(remote.toTagCrossRefs())
                     announcementLocalDataSource.upsertBodies(
-                        remote.extractImages(base64ImageExtractor).toBodyEntity()
+                        remote.extractImages(base64ImageExtractor).toBodyEntity(),
                     )
                     announcementLocalDataSource.upsertAttachments(
-                        remote.attachments.map { it.toAttachmentEntity() }
+                        remote.attachments.map { it.toAttachmentEntity() },
                     )
                 }
             }

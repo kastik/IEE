@@ -48,13 +48,13 @@ internal interface DatastoreModule {
     @Binds
     @Singleton
     fun bindAuthenticationLocalDataSource(
-        impl: AuthenticationLocalDataSourceImpl
+        impl: AuthenticationLocalDataSourceImpl,
     ): AuthenticationLocalDataSource
 
     @Binds
     @Singleton
     fun bindUserPreferencesLocalDataSource(
-        impl: PreferencesLocalDataSourceImpl
+        impl: PreferencesLocalDataSourceImpl,
     ): PreferencesLocalDataSource
 
     @Binds

@@ -84,7 +84,7 @@ private fun AuthenticationError(navigateBack: () -> Unit = {}) {
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
-        }
+        },
     )
 }
 
@@ -106,7 +106,7 @@ private fun AuthenticationSuccess(navigateBack: () -> Unit = {}) {
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
-        }
+        },
     )
 }
 

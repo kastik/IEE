@@ -81,7 +81,7 @@ fun AnnouncementCard(
             CardDefaults.cardColors(
                 containerColor =
                     if (isPinned) MaterialTheme.colorScheme.surfaceContainerHighest
-                    else MaterialTheme.colorScheme.surfaceContainer
+                    else MaterialTheme.colorScheme.surfaceContainer,
             ),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {

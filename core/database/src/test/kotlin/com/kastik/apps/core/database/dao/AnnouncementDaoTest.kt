@@ -121,7 +121,7 @@ internal class AnnouncementDaoTest : MemoryDatabase() {
                     key = null,
                     loadSize = 10,
                     placeholdersEnabled = false,
-                )
+                ),
             )
 
         assertThat(loadResult).isInstanceOf(PagingSource.LoadResult.Page::class.java)
@@ -157,7 +157,7 @@ internal class AnnouncementDaoTest : MemoryDatabase() {
                     key = null,
                     loadSize = 10,
                     placeholdersEnabled = false,
-                )
+                ),
             )
 
         val page = loadResult as PagingSource.LoadResult.Page

@@ -130,7 +130,7 @@ private fun SubscribableTagSheetPreview() {
                 id = 1,
                 title = "Root Tag",
                 subTags = sampleSubTags,
-            )
+            ),
         )
     IeePreview {
         SubscribableTagSheet(

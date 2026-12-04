@@ -85,7 +85,7 @@ internal interface NetworkModuleLocal {
                     ) {}
 
                     override fun getAcceptedIssuers(): Array<X509Certificate> = arrayOf()
-                }
+                },
             )
 
         val sslContext = SSLContext.getInstance("SSL")
@@ -125,7 +125,7 @@ internal interface NetworkModuleLocal {
                     ) {}
 
                     override fun getAcceptedIssuers(): Array<X509Certificate> = arrayOf()
-                }
+                },
             )
 
         val sslContext = SSLContext.getInstance("SSL")

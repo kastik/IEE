@@ -201,7 +201,7 @@ private fun AnnouncementScreenSuccess(
                     analytics.logButtonClick("share_announcement_icon")
                     analytics.logAnnouncementShared(id)
                     context.shareAnnouncement(id)
-                }
+                },
             ) {
                 Icon(
                     Icons.Outlined.Share,
@@ -368,13 +368,15 @@ private fun AnnouncementScreenError(announcementId: Int) {
         )
     }
 
-    StatusContent({
-        Text(
-            text = stringResource(R.string.sync_status_error),
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-    })
+    StatusContent(
+        {
+            Text(
+                text = stringResource(R.string.sync_status_error),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        },
+    )
 }
 
 @Preview

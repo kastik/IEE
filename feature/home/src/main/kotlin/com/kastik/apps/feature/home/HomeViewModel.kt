@@ -47,12 +47,13 @@ constructor(
     val searchBarTextFieldState = TextFieldState()
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    private val _quickSearchResultsState =
-        snapshotFlow { searchBarTextFieldState.text }
-            .map { it.toString() }
-            .flatMapLatest { query ->
-                getQuickResultsUseCase(query)
-            }
+    private val _quickSearchResultsState = snapshotFlow {
+        searchBarTextFieldState.text
+    }
+        .map { it.toString() }
+        .flatMapLatest { query ->
+            getQuickResultsUseCase(query)
+        }
     val uiState =
         combine(
                 getUserIdUseCase(),

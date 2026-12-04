@@ -224,7 +224,7 @@ fun AnnouncementFeed(
                                 fadeInSpec = ieeListSpring(),
                                 fadeOutSpec = ieeListSpring(),
                                 placementSpec = ieeListSpring(),
-                            )
+                            ),
                 )
         }
 
@@ -358,7 +358,7 @@ fun AnnouncementFeed(
                                             fadeInSpec = ieeListSpring(),
                                             fadeOutSpec = ieeListSpring(),
                                             placementSpec = ieeListSpring(),
-                                        )
+                                        ),
                             )
                         }
                     }

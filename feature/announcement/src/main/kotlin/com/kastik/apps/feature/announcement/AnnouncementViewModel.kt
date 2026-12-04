@@ -123,7 +123,7 @@ internal fun SyncStatus.toSyncMessageResId(): Int? =
     }
 
 private suspend fun String.parseHtmlWithImages(
-    dispatcher: CoroutineDispatcher
+    dispatcher: CoroutineDispatcher,
 ): ImmutableList<ProcessedBody> {
     val imgRegex = """<img[^>]+src="([^">]+)"[^>]*>""".toRegex()
     return withContext(dispatcher) {

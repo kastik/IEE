@@ -18,7 +18,7 @@ fun IeeDotDivider() {
                 .background(
                     MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.9f),
                     shape = CircleShape,
-                )
+                ),
     )
 }
 
