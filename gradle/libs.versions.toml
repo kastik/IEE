@@ -1,10 +1,10 @@
 [versions]
 
-agp = "9.4.0"
-ksp = "2.3.9"
+agp = "9.4.1"
+ksp = "2.3.12"
 
-kotlin = "2.4.20"
-coreKtx = "1.19.0"
+kotlin = "2.4.21"
+coreKtx = "1.19.1"
 coroutines = "1.11.0"
 kotlinxSerialization = "1.11.0"
 kotlinx-collections = "0.5.2"
@@ -19,23 +19,23 @@ hiltCompiler = "1.4.0"
 activity = "1.13.0"
 lifecycle = "2.11.0"
 
-workRuntimeKtx = "2.11.2"
+workRuntimeKtx = "2.12.0"
 
-material3 = "1.5.0-alpha28"
+material3 = "1.5.0-beta01"
 composeBom = "2026.09.00"
 activityCompose = "1.13.0"
 navigation = "2.9.8"
 hiltNavigationCompose = "1.4.0"
 accompanistPermissions = "0.37.3"
 splashScreen = "1.2.0"
-composeStabilityAnalyzer = "0.13.0"
+composeStabilityAnalyzer = "0.15.0"
 
 
 
 room = "2.8.5"
-paging = "3.5.1"
+paging = "3.5.2"
 
-protobuf = "4.36.1"
+protobuf = "4.36.2"
 protobufPlugin = "0.10.0"
 
 datastore = "1.2.1"
@@ -48,7 +48,7 @@ junitPlatformSuiteEngine = "6.1.3"
 leakCanary = "2.14"
 
 mockk = "1.14.11"
-robolectric = "4.16.1"
+robolectric = "4.17"
 espressoCore = "3.7.0"
 
 screenshot = "0.0.1-alpha16"
@@ -59,7 +59,7 @@ androidx-macro-benchmark = "1.5.0"
 
 
 gms = "4.5.0"
-firebase-bom = "34.19.0"
+firebase-bom = "35.0.0"
 crashlyticsGradle = "3.0.8"
 performanceGradle = "2.0.2"
 
@@ -68,11 +68,11 @@ play-core = "2.0.2"
 appcompat = "1.8.0"
 material = "1.14.0"
 
-coilCompose = "3.6.2"
+coilCompose = "3.6.3"
 aboutLibraries = "15.2.0"
 
 
-spotless = "8.10.2"
+spotless = "8.10.4"
 detekt = "2.0.0-alpha.6"
 
 
