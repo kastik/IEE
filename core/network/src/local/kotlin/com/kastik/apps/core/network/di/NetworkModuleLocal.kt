@@ -77,12 +77,12 @@ internal object NetworkModuleLocal {
                     override fun checkClientTrusted(
                         chain: Array<X509Certificate>,
                         authType: String,
-                    ) {}
+                    ) = Unit
 
                     override fun checkServerTrusted(
                         chain: Array<X509Certificate>,
                         authType: String,
-                    ) {}
+                    ) = Unit
 
                     override fun getAcceptedIssuers(): Array<X509Certificate> = arrayOf()
                 },
@@ -117,12 +117,12 @@ internal object NetworkModuleLocal {
                     override fun checkClientTrusted(
                         chain: Array<X509Certificate>,
                         authType: String,
-                    ) {}
+                    ) = Unit
 
                     override fun checkServerTrusted(
                         chain: Array<X509Certificate>,
                         authType: String,
-                    ) {}
+                    ) = Unit
 
                     override fun getAcceptedIssuers(): Array<X509Certificate> = arrayOf()
                 },
