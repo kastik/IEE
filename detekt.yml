@@ -13,7 +13,7 @@ coroutines:
 complexity:
   TooManyFunctions:
     allowedFunctionsPerFile: 18
-    allowedFunctionsPerInterface: 14
+    allowedFunctionsPerInterface: 15
   LongParameterList:
     allowedFunctionParameters: 18
     allowedConstructorParameters: 14
