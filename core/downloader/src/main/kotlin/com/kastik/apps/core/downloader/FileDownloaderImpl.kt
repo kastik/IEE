@@ -39,7 +39,7 @@ constructor(
                     setTitle(fileName)
                     setMimeType(mimeType)
                     setNotificationVisibility(
-                        DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED
+                        DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED,
                     )
                     setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
                     if (token != null) {

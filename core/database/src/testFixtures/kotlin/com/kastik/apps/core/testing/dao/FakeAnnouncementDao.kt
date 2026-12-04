@@ -165,7 +165,7 @@ class FakeAnnouncementDao : AnnouncementDao {
             SortType.Priority ->
                 list.sortedWith(
                     compareByDescending<AnnouncementEntity> { it.isPinned }
-                        .thenByDescending { it.updatedAt }
+                        .thenByDescending { it.updatedAt },
                 )
 
             SortType.DESC -> list.sortedByDescending { it.updatedAt }
@@ -174,7 +174,7 @@ class FakeAnnouncementDao : AnnouncementDao {
     }
 
     private fun mapToPreviewRelation(
-        announcement: AnnouncementEntity
+        announcement: AnnouncementEntity,
     ): AnnouncementPreviewRelation {
         val author =
             fakeAuthors.find { it.id == announcement.authorId }

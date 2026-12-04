@@ -35,7 +35,7 @@ internal interface DataModule {
     @Binds
     @Singleton
     fun bindAnnouncementRepository(
-        announcementRepositoryImpl: AnnouncementRepositoryImpl
+        announcementRepositoryImpl: AnnouncementRepositoryImpl,
     ): AnnouncementRepository
 
     @Binds @Singleton fun bindTagsRepository(tagsRepositoryImpl: TagsRepositoryImpl): TagsRepository
@@ -47,13 +47,13 @@ internal interface DataModule {
     @Binds
     @Singleton
     fun bindAuthenticationRepository(
-        authenticationRepositoryImpl: AuthenticationRepositoryImpl
+        authenticationRepositoryImpl: AuthenticationRepositoryImpl,
     ): AuthenticationRepository
 
     @Binds
     @Singleton
     fun bindUserPreferencesRepository(
-        userPreferencesRepositoryImpl: UserPreferencesRepositoryImpl
+        userPreferencesRepositoryImpl: UserPreferencesRepositoryImpl,
     ): UserPreferencesRepository
 
     @Binds
@@ -63,7 +63,7 @@ internal interface DataModule {
     @Binds
     @Singleton
     fun bindNotificationRepository(
-        notificationRepositoryImp: NotificationsRepositoryImpl
+        notificationRepositoryImp: NotificationsRepositoryImpl,
     ): NotificationRepository
 
     @Binds
@@ -72,7 +72,9 @@ internal interface DataModule {
 
     @Binds
     @Singleton
-    fun bindBookmarksRepository(bookmarksRepositoryImpl: BookmarksRepositoryImpl): BookmarksRepository
+    fun bindBookmarksRepository(
+        bookmarksRepositoryImpl: BookmarksRepositoryImpl,
+    ): BookmarksRepository
 
     @Binds @Singleton fun bindTokenProvider(tokenProviderImpl: AboardTokenManagerImpl): TokenManager
 

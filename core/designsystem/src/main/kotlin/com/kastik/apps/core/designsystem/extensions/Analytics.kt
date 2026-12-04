@@ -36,7 +36,7 @@ fun Analytics.logScreenView(
                     Param(paramKeys.screenClass, screenClass),
                     Param(paramKeys.screenName, screenName),
                 ) + params,
-        )
+        ),
     )
 }
 

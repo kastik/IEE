@@ -67,7 +67,7 @@ constructor(
             ) {
                 val subscribableTags = tagsRemoteDataSource.fetchSubscribableTags()
                 subscribableTagsLocalDataSource.setSubscribableTags(
-                    subscribableTags.map { tag -> tag.toSubscribableTagProto() }
+                    subscribableTags.map { tag -> tag.toSubscribableTagProto() },
                 )
             }
         }
@@ -84,7 +84,7 @@ constructor(
             ) {
                 val subscribedTags = tagsRemoteDataSource.fetchSubscriptions()
                 subscribableTagsLocalDataSource.setSubscriptions(
-                    subscribedTags.map { tag -> tag.toSubscribedTagProto() }
+                    subscribedTags.map { tag -> tag.toSubscribedTagProto() },
                 )
             }
         }

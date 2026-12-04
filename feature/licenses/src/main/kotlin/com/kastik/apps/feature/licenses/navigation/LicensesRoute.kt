@@ -16,7 +16,7 @@ import kotlinx.serialization.Serializable
 fun NavController.navigateToLicences(
     navOptions: NavOptions = navOptions {
         launchSingleTop = true
-    }
+    },
 ) = navigate(route = LicensesRoute, navOptions)
 
 fun NavGraphBuilder.licenseScreen() {

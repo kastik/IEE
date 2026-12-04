@@ -112,7 +112,7 @@ class FakeInterceptorChain(private val request: Request) : Interceptor.Chain {
     }
 
     override fun withRetryOnConnectionFailure(
-        retryOnConnectionFailure: Boolean
+        retryOnConnectionFailure: Boolean,
     ): Interceptor.Chain {
         TODO("Not yet implemented")
     }

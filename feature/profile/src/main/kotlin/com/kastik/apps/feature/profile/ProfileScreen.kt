@@ -248,7 +248,7 @@ private fun ProfileSuccess(
                 onClick = {
                     analytics.logButtonClick("sign_out")
                     onSignOutClick()
-                }
+                },
             )
             Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
         }
@@ -268,7 +268,7 @@ private fun ProfileMeta(
         modifier = modifier.fillMaxWidth(),
         colors =
             CardDefaults.elevatedCardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer
+                containerColor = MaterialTheme.colorScheme.surfaceContainer,
             ),
     ) {
         Column(
@@ -338,7 +338,7 @@ private fun ProfileName(
         modifier = modifier.fillMaxWidth(),
         colors =
             CardDefaults.elevatedCardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer
+                containerColor = MaterialTheme.colorScheme.surfaceContainer,
             ),
     ) {
         Column(
@@ -385,7 +385,7 @@ private fun ProfileSubscribedTags(
         modifier = modifier.fillMaxWidth(),
         colors =
             CardDefaults.elevatedCardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer
+                containerColor = MaterialTheme.colorScheme.surfaceContainer,
             ),
     ) {
         Column(

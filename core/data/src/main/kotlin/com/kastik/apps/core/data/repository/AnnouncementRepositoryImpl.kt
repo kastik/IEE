@@ -152,7 +152,7 @@ constructor(
                         updatedAfter = greekLocalTime,
                     )
                     .data
-                    .map { it.toAnnouncement() }
+                    .map { it.toAnnouncement() },
             )
         } catch (e: CancellationException) {
             throw e
@@ -174,27 +174,28 @@ constructor(
                 )
                 .map { entities ->
                     entities.map { it.toAnnouncement() }
-                }
+                },
         )
-    }.onStart {
-        if (titleQuery.isNotBlank() || bodyQuery.isNotBlank()) {
-            try {
-                val response =
-                    announcementRemoteDataSource.fetchPagedAnnouncements(
-                        page = 1,
-                        perPage = 5,
-                        title = titleQuery,
-                        body = bodyQuery,
-                        sortBy = sortType,
-                    )
-                savePagedAnnouncementsToDb(response)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                crashlytics.recordException(e)
+    }
+        .onStart {
+            if (titleQuery.isNotBlank() || bodyQuery.isNotBlank()) {
+                try {
+                    val response =
+                        announcementRemoteDataSource.fetchPagedAnnouncements(
+                            page = 1,
+                            perPage = 5,
+                            title = titleQuery,
+                            body = bodyQuery,
+                            sortBy = sortType,
+                        )
+                    savePagedAnnouncementsToDb(response)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    crashlytics.recordException(e)
+                }
             }
         }
-    }
 
     private suspend fun savePagedAnnouncementsToDb(dto: PagedResponseDto<AnnouncementDto>) {
         database.withTransaction {
@@ -246,10 +247,10 @@ constructor(
 
                     announcementLocalDataSource.upsertTagCrossRefs(remote.toTagCrossRefs())
                     announcementLocalDataSource.upsertBodies(
-                        remote.extractImages(base64ImageExtractor).toBodyEntity()
+                        remote.extractImages(base64ImageExtractor).toBodyEntity(),
                     )
                     announcementLocalDataSource.upsertAttachments(
-                        remote.attachments.map { it.toAttachmentEntity() }
+                        remote.attachments.map { it.toAttachmentEntity() },
                     )
                 }
             }

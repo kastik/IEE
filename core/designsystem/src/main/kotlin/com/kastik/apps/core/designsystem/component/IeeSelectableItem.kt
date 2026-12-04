@@ -36,12 +36,12 @@ fun IeeSelectableItem(
     val containerColor by
         animateColorAsState(
             if (isSelected) MaterialTheme.colorScheme.primaryContainer
-            else MaterialTheme.colorScheme.surfaceContainer
+            else MaterialTheme.colorScheme.surfaceContainer,
         )
     val contentColor by
         animateColorAsState(
             if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer
-            else MaterialTheme.colorScheme.onSurface
+            else MaterialTheme.colorScheme.onSurface,
         )
 
     Surface(

@@ -2,7 +2,6 @@ package com.kastik.apps.feature.home
 
 import com.kastik.apps.core.model.search.FilterOptions
 import com.kastik.apps.core.model.search.QuickResults
-import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
 

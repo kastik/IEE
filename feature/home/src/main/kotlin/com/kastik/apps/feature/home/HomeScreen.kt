@@ -307,7 +307,7 @@ private fun HomeScreen(
                                         analytics.logButtonClick("toolbar_tags")
                                         analytics.logSheetOpened("tags_sheet")
                                         showTagSheet.value = true
-                                    }
+                                    },
                                 ) {
                                     Icon(Icons.Filled.Tag, "Filter")
                                 }
@@ -317,7 +317,7 @@ private fun HomeScreen(
                                         analytics.logButtonClick("toolbar_authors")
                                         analytics.logSheetOpened("authors_sheet")
                                         showAuthorSheet.value = true
-                                    }
+                                    },
                                 ) {
                                     Icon(Icons.Filled.Person, "Filter")
                                 }
@@ -386,7 +386,7 @@ private fun HomeScreen(
                         ) {
                             SecondaryTabRow(
                                 selectedTabIndex =
-                                    pagerState.currentPage.coerceIn(0, tabs.lastIndex)
+                                    pagerState.currentPage.coerceIn(0, tabs.lastIndex),
                             ) {
                                 tabs.forEachIndexed { index, tab ->
                                     Tab(
@@ -409,8 +409,7 @@ private fun HomeScreen(
                         }
 
                         val currentFeed = feedFor(currentTab)
-                        val showError =
-                            hasSyncFailed(currentTab) && currentFeed.itemCount > 0
+                        val showError = hasSyncFailed(currentTab) && currentFeed.itemCount > 0
 
                         AnimatedVisibility(
                             visible = showError,
@@ -421,8 +420,8 @@ private fun HomeScreen(
                                 targetState = currentTab,
                                 transitionSpec = {
                                     fadeIn() togetherWith
-                                            fadeOut() using
-                                            SizeTransform(clip = false)
+                                        fadeOut() using
+                                        SizeTransform(clip = false)
                                 },
                                 label = "ErrorBannerTransition",
                             ) { tab ->
@@ -447,7 +446,7 @@ private fun HomeScreen(
                                 analytics.logButtonClick("sign_in_icon")
                                 context.launchSignIn()
                             }
-                        }
+                        },
                     ) {
                         Icon(
                             Icons.Default.AccountCircle,
@@ -461,7 +460,7 @@ private fun HomeScreen(
                         onClick = {
                             analytics.logButtonClick("settings_icon")
                             navigateToSettings()
-                        }
+                        },
                     ) {
                         Icon(
                             Icons.Default.Settings,

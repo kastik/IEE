@@ -24,8 +24,8 @@ import com.kastik.apps.core.domain.usecases.ShowSignInNoticeRationaleUseCase
 import com.kastik.apps.core.model.sync.SyncStatus
 import com.kastik.apps.core.model.sync.isActive
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.collections.immutable.toPersistentList
 import javax.inject.Inject
+import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.SharingStarted
@@ -61,14 +61,15 @@ constructor(
     val searchBarTextFieldState = TextFieldState()
 
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
-    private val _quickSearchResultsState =
-        snapshotFlow { searchBarTextFieldState.text }
-            .map { it.toString().trim() }
-            .debounce(300L)
-            .distinctUntilChanged()
-            .flatMapLatest { query ->
-                getQuickResultsUseCase(query)
-            }
+    private val _quickSearchResultsState = snapshotFlow {
+        searchBarTextFieldState.text
+    }
+        .map { it.toString().trim() }
+        .debounce(300L)
+        .distinctUntilChanged()
+        .flatMapLatest { query ->
+            getQuickResultsUseCase(query)
+        }
     val uiState =
         combine(
                 getUserIdUseCase(),

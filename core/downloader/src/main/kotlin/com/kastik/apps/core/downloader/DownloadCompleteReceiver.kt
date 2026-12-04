@@ -26,7 +26,7 @@ class DownloadCompleteReceiver : BroadcastReceiver() {
         val uri = manager.getUriForDownloadedFile(downloadId)
         val mimeType =
             manager.getMimeTypeForDownloadedFile(
-                downloadId
+                downloadId,
             ) // Helper function you might need to write
 
         if (uri != null) {

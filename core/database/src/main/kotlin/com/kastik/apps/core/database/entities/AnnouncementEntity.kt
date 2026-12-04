@@ -15,7 +15,7 @@ import kotlin.time.Instant
                 parentColumns = ["id"],
                 childColumns = ["authorId"],
                 onDelete = CASCADE,
-            )
+            ),
         ],
     indices =
         [

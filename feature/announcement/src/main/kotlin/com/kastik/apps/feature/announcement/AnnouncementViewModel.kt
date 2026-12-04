@@ -71,7 +71,7 @@ constructor(
                 announcementDataFlow,
                 shouldShowReviewDialogUseCase(),
                 workScheduler.announcementSyncStatus,
-            isBookmarkedUseCase(args.id)
+                isBookmarkedUseCase(args.id),
             ) { announcementData, shouldShowReviewDialog, syncState, isBookmarked ->
                 when {
                     announcementData != null ->
@@ -117,18 +117,17 @@ constructor(
         }
     }
 
-    fun onBookmarkClick(){
+    fun onBookmarkClick() {
         viewModelScope.launch {
             (uiState.value as? AnnouncementUiState.Success)?.let {
-                if(it.isBookmarked){
+                if (it.isBookmarked) {
                     removeBookmarkUseCase(args.id)
-                }else{
+                } else {
                     addBookmarkUseCase(args.id)
                 }
             }
         }
     }
-
 }
 
 @StringRes
@@ -144,7 +143,7 @@ internal fun SyncStatus.toSyncMessageResId(): Int? =
     }
 
 private suspend fun String.parseHtmlWithImages(
-    dispatcher: CoroutineDispatcher
+    dispatcher: CoroutineDispatcher,
 ): ImmutableList<ProcessedBody> {
     val imgRegex = """<img[^>]+src="([^">]+)"[^>]*>""".toRegex()
     return withContext(dispatcher) {

@@ -208,7 +208,7 @@ private fun AnnouncementScreenSuccess(
                     analytics.logButtonClick("share_announcement_icon")
                     analytics.logAnnouncementShared(id)
                     context.shareAnnouncement(id)
-                }
+                },
             ) {
                 Icon(
                     Icons.Outlined.Share,
@@ -218,27 +218,28 @@ private fun AnnouncementScreenSuccess(
                 )
             }
             IconButton(
-                onClick = onBookmarkClick
+                onClick = onBookmarkClick,
             ) {
                 Crossfade(
-                    isBookmarked
+                    isBookmarked,
                 ) { isBookmarked ->
                     when (isBookmarked) {
-                        true -> Icon(
-                            imageVector = Icons.Default.Bookmark,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(24.dp),
-                        )
+                        true ->
+                            Icon(
+                                imageVector = Icons.Default.Bookmark,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(24.dp),
+                            )
 
-                        false -> Icon(
-                            imageVector = Icons.Default.BookmarkBorder,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(24.dp),
-                        )
+                        false ->
+                            Icon(
+                                imageVector = Icons.Default.BookmarkBorder,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(24.dp),
+                            )
                     }
-
                 }
             }
         }
@@ -399,13 +400,15 @@ private fun AnnouncementScreenError(announcementId: Int) {
         )
     }
 
-    StatusContent({
-        Text(
-            text = stringResource(R.string.sync_status_error),
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-    })
+    StatusContent(
+        {
+            Text(
+                text = stringResource(R.string.sync_status_error),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        },
+    )
 }
 
 @Preview

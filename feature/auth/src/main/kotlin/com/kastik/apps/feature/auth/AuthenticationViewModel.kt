@@ -25,26 +25,25 @@ constructor(
 
     private val args = savedStateHandle.toRoute<AuthRoute>()
 
-    val uiState: StateFlow<AuthenticationUiState> =
-        flow {
-                if (args.code.isNullOrBlank()) {
-                    emit(AuthenticationUiState.Error)
-                    return@flow
-                }
+    val uiState: StateFlow<AuthenticationUiState> = flow {
+        if (args.code.isNullOrBlank()) {
+            emit(AuthenticationUiState.Error)
+            return@flow
+        }
 
-                signInUseCase(args.code)
-                    .onSuccess {
-                        emit(AuthenticationUiState.Success)
-                        return@flow
-                    }
-                    .onError { error ->
-                        emit(AuthenticationUiState.Error)
-                        return@flow
-                    }
+        signInUseCase(args.code)
+            .onSuccess {
+                emit(AuthenticationUiState.Success)
+                return@flow
             }
-            .stateIn(
-                scope = viewModelScope,
-                started = SharingStarted.Lazily,
-                initialValue = AuthenticationUiState.Loading,
-            )
+            .onError { error ->
+                emit(AuthenticationUiState.Error)
+                return@flow
+            }
+    }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Lazily,
+            initialValue = AuthenticationUiState.Loading,
+        )
 }

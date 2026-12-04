@@ -1,6 +1,5 @@
 package com.kastik.apps.core.ui.announcement
 
-import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -21,13 +20,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -88,7 +83,7 @@ fun AnnouncementCard(
             CardDefaults.cardColors(
                 containerColor =
                     if (isPinned) MaterialTheme.colorScheme.surfaceContainerHighest
-                    else MaterialTheme.colorScheme.surfaceContainer
+                    else MaterialTheme.colorScheme.surfaceContainer,
             ),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -120,16 +115,15 @@ fun AnnouncementCard(
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
-                if(isBookmarked){
+                if (isBookmarked) {
                     Icon(
                         imageVector = Icons.Filled.Bookmark,
                         contentDescription = "",
                     )
                 }
             }
-
 
             Spacer(modifier = Modifier.height(8.dp))
             Text(
@@ -167,7 +161,7 @@ private fun PreviewAnnouncementCard() {
             date = "25-1-2019 08:34",
             content = "The quick brown fox jumps over the lazy dog",
             isPinned = false,
-            isBookmarked = false
+            isBookmarked = false,
         )
     }
 }
@@ -184,7 +178,7 @@ private fun PreviewPinnedAnnouncementCard() {
             date = "25-1-2019 08:34",
             content = "The quick brown fox jumps over the lazy dog",
             isPinned = true,
-            isBookmarked = true
+            isBookmarked = true,
         )
     }
 }

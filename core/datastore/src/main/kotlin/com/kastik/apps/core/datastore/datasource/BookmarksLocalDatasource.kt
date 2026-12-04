@@ -4,16 +4,20 @@ import androidx.datastore.core.DataStore
 import com.kastik.apps.core.datastore.di.BookmarksDatastore
 import com.kastik.apps.core.datastore.proto.BookmarksProto
 import com.kastik.apps.core.datastore.proto.copy
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
 interface BookmarksLocalDatasource {
     val bookmarkedIds: Flow<BookmarksProto>
+
     fun isBookmarked(id: Int): Flow<Boolean>
+
     suspend fun addBookmark(id: Int)
+
     suspend fun removeBookmark(id: Int)
+
     suspend fun clearBookmarks()
 }
 
@@ -33,8 +37,7 @@ constructor(@BookmarksDatastore private val dataStore: DataStore<BookmarksProto>
 
     override suspend fun addBookmark(id: Int) {
         dataStore.updateData { proto ->
-            if (id in proto.bookmarksList) proto
-            else proto.copy { bookmarks += id }
+            if (id in proto.bookmarksList) proto else proto.copy { bookmarks += id }
         }
     }
 
@@ -47,7 +50,6 @@ constructor(@BookmarksDatastore private val dataStore: DataStore<BookmarksProto>
             }
         }
     }
-
 
     override suspend fun clearBookmarks() {
         dataStore.updateData { it.copy { bookmarks.clear() } }

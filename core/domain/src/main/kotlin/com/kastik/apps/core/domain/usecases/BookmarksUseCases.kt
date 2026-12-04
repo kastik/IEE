@@ -1,11 +1,12 @@
 package com.kastik.apps.core.domain.usecases
 
 import com.kastik.apps.core.domain.repository.BookmarksRepository
-import kotlinx.coroutines.flow.map
 import javax.inject.Inject
+import kotlinx.coroutines.flow.map
 
-
-class AreBookmarksAvailableUseCase @Inject constructor(private val bookmarksRepository: BookmarksRepository) {
+class AreBookmarksAvailableUseCase
+@Inject
+constructor(private val bookmarksRepository: BookmarksRepository) {
     operator fun invoke() = bookmarksRepository.bookmarkedIds.map { it.isNotEmpty() }
 }
 
@@ -13,7 +14,9 @@ class GetBookmarkUseCase @Inject constructor(private val bookmarksRepository: Bo
     operator fun invoke() = bookmarksRepository.bookmarkedIds
 }
 
-class IsBookmarkedUseCase @Inject constructor(private val bookmarksRepository: BookmarksRepository) {
+class IsBookmarkedUseCase
+@Inject
+constructor(private val bookmarksRepository: BookmarksRepository) {
     operator fun invoke(id: Int) = bookmarksRepository.isBookmarked(id)
 }
 

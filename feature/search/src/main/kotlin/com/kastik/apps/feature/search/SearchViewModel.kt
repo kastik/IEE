@@ -48,14 +48,15 @@ constructor(
     private val _availableFilters = getFilterOptionsUseCase()
 
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
-    private val _quickSearchResultsState =
-        snapshotFlow { searchBarTextFieldState.text }
-            .map { it.toString().trim() }
-            .debounce(300L)
-            .distinctUntilChanged()
-            .flatMapLatest { query ->
-                getQuickResultsUseCase(query)
-            }
+    private val _quickSearchResultsState = snapshotFlow {
+        searchBarTextFieldState.text
+    }
+        .map { it.toString().trim() }
+        .debounce(300L)
+        .distinctUntilChanged()
+        .flatMapLatest { query ->
+            getQuickResultsUseCase(query)
+        }
 
     private val _activeFeedFilters =
         MutableStateFlow(
@@ -63,7 +64,7 @@ constructor(
                 committedQuery = args.query,
                 selectedTagIds = args.tags.toImmutableList(),
                 selectedAuthorIds = args.authors.toImmutableList(),
-            )
+            ),
         )
 
     @OptIn(ExperimentalCoroutinesApi::class)

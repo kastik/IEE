@@ -44,6 +44,7 @@ interface AnnouncementRepository {
     suspend fun getAttachmentUrl(attachmentId: Int): String
 
     suspend fun syncAnnouncementWithId(id: Int): Result<Unit, NetworkError>
+
     suspend fun syncAnnouncementWithIds(ids: List<Int>): Result<Unit, NetworkError>
 
     suspend fun clearAnnouncementCache()

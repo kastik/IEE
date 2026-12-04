@@ -69,11 +69,11 @@ internal fun LicensesScreenPreview() {
                                     // Renamed
                                     // from
                                     // content
-                                )
+                                ),
                             ), // Fixed: Expects Set<String> (license hashes)
                         funding = emptySet(),
                         tag = null,
-                    )
+                    ),
                 ),
             licenses =
                 setOf(
@@ -85,7 +85,7 @@ internal fun LicensesScreenPreview() {
                         licenseContent =
                             "Standard Apache 2.0 License content here...", // Fixed: Renamed from
                         // content
-                    )
+                    ),
                 ),
         )
 

@@ -14,7 +14,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Celebration
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -48,8 +47,8 @@ import com.kastik.apps.core.ui.announcement.AnnouncementCardShimmer
 import com.kastik.apps.core.ui.extensions.toFormattedString
 import com.kastik.apps.core.ui.placeholder.LoadingContent
 import com.kastik.apps.core.ui.placeholder.StatusContent
-import kotlinx.collections.immutable.PersistentList
 import kotlin.time.Clock
+import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -226,7 +225,7 @@ fun AnnouncementFeed(
                                 fadeInSpec = ieeListSpring(),
                                 fadeOutSpec = ieeListSpring(),
                                 placementSpec = ieeListSpring(),
-                            )
+                            ),
                 )
         }
 
@@ -360,7 +359,7 @@ fun AnnouncementFeed(
                                             fadeInSpec = ieeListSpring(),
                                             fadeOutSpec = ieeListSpring(),
                                             placementSpec = ieeListSpring(),
-                                        )
+                                        ),
                             )
                         }
                     }

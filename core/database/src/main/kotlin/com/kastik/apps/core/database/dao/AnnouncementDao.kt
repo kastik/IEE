@@ -44,7 +44,7 @@ interface AnnouncementDao {
     CASE WHEN :sortType = 'ASC' THEN updatedAt END ASC,
     CASE WHEN :sortType = 'DESC' THEN updatedAt END DESC
     LIMIT 5
-"""
+""",
     )
     fun getQuickSearchAnnouncements(
         titleQuery: String = "",
@@ -69,7 +69,7 @@ interface AnnouncementDao {
         CASE WHEN :sortType = 'Priority' THEN updatedAt END DESC,
         CASE WHEN :sortType = 'ASC' THEN updatedAt END ASC,
         CASE WHEN :sortType = 'DESC' THEN updatedAt END DESC
-    """
+    """,
     )
     fun getPagedAnnouncements(
         titleQuery: String = "",
@@ -91,7 +91,7 @@ interface AnnouncementDao {
         CASE WHEN :sortType = 'Priority' THEN updatedAt END DESC,
         CASE WHEN :sortType = 'ASC' THEN updatedAt END ASC,
         CASE WHEN :sortType = 'DESC' THEN updatedAt END DESC
-    """
+    """,
     )
     fun getPagedAnnouncementsByIds(
         ids: Set<Int>,

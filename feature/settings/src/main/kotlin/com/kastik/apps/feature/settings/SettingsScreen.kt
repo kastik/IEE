@@ -30,7 +30,6 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -61,7 +60,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.kastik.apps.core.common.extensions.launchUrl
 import com.kastik.apps.core.designsystem.component.IeeDialog
 import com.kastik.apps.core.designsystem.component.IeeIconToolTip
@@ -223,13 +221,13 @@ private fun SettingsScreenSuccess(
                 shape = RoundedCornerShape(size = 20.dp),
                 colors =
                     CardDefaults.elevatedCardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
                     ),
             ) {
                 Column {
                     Column(
                         modifier =
-                            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp)
+                            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
                     ) {
                         Text(
                             text = stringResource(R.string.sort_by_label),
@@ -292,11 +290,12 @@ private fun SettingsScreenSuccess(
                 shape = RoundedCornerShape(size = 20.dp),
                 colors =
                     CardDefaults.elevatedCardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
                     ),
             ) {
                 Column(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp)
+                    modifier =
+                        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -361,7 +360,7 @@ private fun SettingsScreenSuccess(
                 shape = RoundedCornerShape(size = 20.dp),
                 colors =
                     CardDefaults.elevatedCardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
                     ),
             ) {
                 Column {
@@ -394,13 +393,13 @@ private fun SettingsScreenSuccess(
                 shape = RoundedCornerShape(size = 20.dp),
                 colors =
                     CardDefaults.elevatedCardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
                     ),
             ) {
                 Column {
                     Column(
                         modifier =
-                            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp)
+                            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
                     ) {
                         Text(
                             text = stringResource(R.string.theme_label),
@@ -450,7 +449,7 @@ private fun SettingsScreenSuccess(
                 shape = RoundedCornerShape(20.dp),
                 colors =
                     CardDefaults.elevatedCardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
                     ),
             ) {
                 Column {
@@ -477,7 +476,7 @@ private fun SettingsScreenSuccess(
                         description =
                             if (!isAnnouncementCheckIntervalAvailable)
                                 stringResource(
-                                    R.string.announcement_check_interval_unavailable_description
+                                    R.string.announcement_check_interval_unavailable_description,
                                 )
                             else null,
                         tooltipEnabled = isAnnouncementCheckIntervalAvailable,
@@ -504,7 +503,7 @@ private fun SettingsScreenSuccess(
                 shape = RoundedCornerShape(20.dp),
                 colors =
                     CardDefaults.elevatedCardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
                     ),
             ) {
                 Column {
@@ -530,7 +529,7 @@ private fun SettingsScreenSuccess(
                         onClick = {
                             analytics.logButtonClick("discord_channel")
                             context.launchUrl(
-                                "https://discord.com/channels/693584494862794822/1473065482058993765"
+                                "https://discord.com/channels/693584494862794822/1473065482058993765",
                             )
                         },
                     )
@@ -740,7 +739,7 @@ private fun SettingActionRow(
                     if (enabled) MaterialTheme.colorScheme.onSurface
                     else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
             )
-            subtitle?.let{
+            subtitle?.let {
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.labelMedium,
