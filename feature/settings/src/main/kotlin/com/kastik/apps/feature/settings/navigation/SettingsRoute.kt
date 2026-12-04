@@ -15,7 +15,7 @@ import kotlinx.serialization.Serializable
 fun NavController.navigateToSettings(
     navOptions: NavOptions = navOptions {
         launchSingleTop = true
-    }
+    },
 ) = navigate(route = SettingsRoute, navOptions)
 
 fun NavGraphBuilder.settingsScreen(navigateToLicenses: () -> Unit) {

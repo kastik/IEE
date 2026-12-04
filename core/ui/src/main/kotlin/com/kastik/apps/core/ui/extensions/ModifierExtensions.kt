@@ -19,5 +19,5 @@ fun Modifier.predictiveBackPagerEffect(
                 translationX = backState.translationX
                 alpha = backState.alpha
             }
-        }
+        },
     )

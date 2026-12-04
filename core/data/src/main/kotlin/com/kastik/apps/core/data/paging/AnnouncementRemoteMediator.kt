@@ -67,7 +67,7 @@ class AnnouncementRemoteMediator(
                                     // loaded yet
                                     // Should switch it to true once we find the issue in
                                     // :feature:search
-                                    endOfPaginationReached = remoteKeys != null
+                                    endOfPaginationReached = remoteKeys != null,
                                 )
                         nextKey
                     }
@@ -159,7 +159,7 @@ class AnnouncementRemoteMediator(
     }
 
     private suspend fun getRemoteKeyForLastItem(
-        state: PagingState<Int, AnnouncementPreviewRelation>
+        state: PagingState<Int, AnnouncementPreviewRelation>,
     ): RemoteKeysEntity? {
         val lastItem =
             state.pages.lastOrNull { it.data.isNotEmpty() }?.data?.lastOrNull() ?: return null

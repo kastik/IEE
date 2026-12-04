@@ -26,7 +26,7 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
 @Module
 @InstallIn(SingletonComponent::class)
 @SuppressLint("CustomX509TrustManager", "TrustAllX509TrustManager")
-internal class NetworkModuleProduction {
+internal class NetworkModuleLocal {
     @Provides
     @Singleton
     @AuthenticatorAboardRetrofit
@@ -77,15 +77,15 @@ internal class NetworkModuleProduction {
                     override fun checkClientTrusted(
                         chain: Array<X509Certificate>,
                         authType: String,
-                    ) {}
+                    ) = Unit
 
                     override fun checkServerTrusted(
                         chain: Array<X509Certificate>,
                         authType: String,
-                    ) {}
+                    ) = Unit
 
                     override fun getAcceptedIssuers(): Array<X509Certificate> = arrayOf()
-                }
+                },
             )
 
         val sslContext = SSLContext.getInstance("SSL")
@@ -117,15 +117,15 @@ internal class NetworkModuleProduction {
                     override fun checkClientTrusted(
                         chain: Array<X509Certificate>,
                         authType: String,
-                    ) {}
+                    ) = Unit
 
                     override fun checkServerTrusted(
                         chain: Array<X509Certificate>,
                         authType: String,
-                    ) {}
+                    ) = Unit
 
                     override fun getAcceptedIssuers(): Array<X509Certificate> = arrayOf()
-                }
+                },
             )
 
         val sslContext = SSLContext.getInstance("SSL")

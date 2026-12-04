@@ -15,7 +15,7 @@ import kotlinx.serialization.Serializable
 fun NavController.navigateToProfile(
     navOptions: NavOptions = navOptions {
         launchSingleTop = true
-    }
+    },
 ) = navigate(route = ProfileRoute, navOptions)
 
 fun NavGraphBuilder.profileScreen(navigateBack: () -> Unit) {

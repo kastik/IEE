@@ -16,7 +16,7 @@ import org.junit.After
 
 abstract class MemoryDatabase(
     protected val dispatcher: CoroutineDispatcher =
-        Executors.newSingleThreadExecutor().asCoroutineDispatcher()
+        Executors.newSingleThreadExecutor().asCoroutineDispatcher(),
 ) {
 
     protected val db: AppDatabase = run {

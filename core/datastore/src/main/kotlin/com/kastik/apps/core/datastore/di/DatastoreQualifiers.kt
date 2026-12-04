@@ -13,3 +13,5 @@ import javax.inject.Qualifier
 @Qualifier @Retention(AnnotationRetention.BINARY) annotation class UserSubscribableTagsDatastore
 
 @Qualifier @Retention(AnnotationRetention.BINARY) annotation class OnboardDatastore
+
+@Qualifier @Retention(AnnotationRetention.BINARY) annotation class BookmarksDatastore

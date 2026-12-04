@@ -42,7 +42,7 @@ fun IeeFloatingToolBar(
                 onClick = {
                     vibrator.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
                     if (expanded) collapsedAction() else expandedAction()
-                }
+                },
             ) {
                 Crossfade(targetState = expanded, label = "fab-icon") { isExpanded ->
                     if (isExpanded) collapsedIcon() else expandedIcon()

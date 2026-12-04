@@ -24,7 +24,7 @@ fun NavController.navigateToHome(
         }
         restoreState = true
         launchSingleTop = true
-    }
+    },
 ) = navigate(route = HomeRoute(), navOptions)
 
 fun NavGraphBuilder.homeScreen(

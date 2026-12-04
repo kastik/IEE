@@ -11,4 +11,7 @@
 
     <string name="sync_announcement_title">Συγχρονισμός σε εξέλιξη</string>
     <string name="sync_announcement_body">Παρακαλώ περιμένετε…</string>
+
+    <string name="sync_bookmarks_title">Συγχρονισμός σε εξέλιξη</string>
+    <string name="sync_bookmarks_body">Ενημέρωση των σελιδοδεικτών σας…</string>
 </resources>

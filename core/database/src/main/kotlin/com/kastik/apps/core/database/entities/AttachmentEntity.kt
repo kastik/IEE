@@ -14,7 +14,7 @@ import androidx.room.PrimaryKey
                 parentColumns = ["id"],
                 childColumns = ["announcementId"],
                 onDelete = CASCADE,
-            )
+            ),
         ],
     indices =
         [

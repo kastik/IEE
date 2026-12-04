@@ -2,6 +2,7 @@ package com.kastik.apps.feature.home
 
 import android.Manifest
 import android.os.Build
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
@@ -59,6 +60,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -106,6 +108,7 @@ import com.kastik.apps.feature.home.navigation.HomeTab
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.flowOf
@@ -129,6 +132,7 @@ internal fun HomeScreenRoute(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val homeFeedAnnouncements = viewModel.homeFeedAnnouncements.collectAsLazyPagingItems()
     val forYouAnnouncements = viewModel.forYouFeedAnnouncements.collectAsLazyPagingItems()
+    val bookmarkAnnouncements = viewModel.bookmarkedAnnouncements.collectAsLazyPagingItems()
     val textFieldState = viewModel.searchBarTextFieldState
 
     HomeScreen(
@@ -137,11 +141,13 @@ internal fun HomeScreenRoute(
         searchBarTextFieldState = textFieldState,
         homeFeedAnnouncements = homeFeedAnnouncements,
         forYouAnnouncements = forYouAnnouncements,
+        bookmarkAnnouncements = bookmarkAnnouncements,
         navigateToSearch = navigateToSearch,
         navigateToProfile = navigateToProfile,
         navigateToSettings = navigateToSettings,
         navigateToAnnouncement = navigateToAnnouncement,
         onSignInNoticeDismissed = viewModel::onSignInNoticeDismiss,
+        onBookmarksRefresh = viewModel::syncBookmarks,
     )
 }
 
@@ -153,6 +159,7 @@ private fun HomeScreen(
     searchBarTextFieldState: TextFieldState = rememberTextFieldState(),
     homeFeedAnnouncements: LazyPagingItems<Announcement>,
     forYouAnnouncements: LazyPagingItems<Announcement>,
+    bookmarkAnnouncements: LazyPagingItems<Announcement>,
     navigateToAnnouncement: (Int) -> Unit = {},
     navigateToSearch:
         (query: String, tagIds: ImmutableList<Int>, authorIds: ImmutableList<Int>) -> Unit =
@@ -161,6 +168,7 @@ private fun HomeScreen(
     navigateToProfile: () -> Unit = {},
     navigateToSettings: () -> Unit = {},
     onSignInNoticeDismissed: () -> Unit = {},
+    onBookmarksRefresh: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val vibrator = LocalHapticFeedback.current
@@ -168,36 +176,67 @@ private fun HomeScreen(
     val scope = rememberCoroutineScope()
     val homeFeedLazyListState = rememberLazyListState()
     val forYouLazyListState = rememberLazyListState()
-    val homeFeedPullToRefreshState = rememberPullToRefreshState()
-    val forYouFeedPullToRefreshState = rememberPullToRefreshState()
+    val bookmarksLazyListState = rememberLazyListState()
     val searchScroll = SearchBarDefaults.enterAlwaysSearchBarScrollBehavior()
     val showTagSheet = rememberSaveable { mutableStateOf(false) }
     val showAuthorSheet = rememberSaveable { mutableStateOf(false) }
     val searchBarState = rememberSearchBarState()
-    val pageCount = if (uiState.enableForYou) 2 else 1
-    val pagerState = rememberPagerState(pageCount = { pageCount })
-    val titles =
-        remember(uiState.enableForYou) {
-            if (uiState.enableForYou)
-                listOf(
-                    R.string.home_feed_label,
-                    R.string.for_you_feed_label,
-                )
-            else listOf(R.string.home_feed_label)
+
+    val tabs =
+        remember(uiState.enableForYou, uiState.enableBookmarks) {
+            buildList {
+                add(HomeTab.HOME)
+                if (uiState.enableForYou) add(HomeTab.FOR_YOU)
+                if (uiState.enableBookmarks) add(HomeTab.BOOKMARKS)
+            }
+                .toImmutableList()
+        }
+    val currentTabs by rememberUpdatedState(tabs)
+    val pagerState = rememberPagerState(pageCount = { currentTabs.size })
+    val currentTab = tabs.getOrElse(pagerState.currentPage) { HomeTab.HOME }
+
+    fun feedFor(tab: HomeTab): LazyPagingItems<Announcement> =
+        when (tab) {
+            HomeTab.HOME -> homeFeedAnnouncements
+            HomeTab.FOR_YOU -> forYouAnnouncements
+            HomeTab.BOOKMARKS -> bookmarkAnnouncements
         }
 
-    val homeRefreshLoadState = homeFeedAnnouncements.loadState.refresh
-    val forYouRefreshLoadState = forYouAnnouncements.loadState.refresh
+    // Bookmarks are synced by the ViewModel rather than a RemoteMediator,
+    // so their refresh/error state lives in uiState instead of the paging LoadState.
+    fun isRefreshing(tab: HomeTab): Boolean =
+        when (tab) {
+            HomeTab.BOOKMARKS -> uiState.isSyncingBookmarks
+            else -> feedFor(tab).loadState.refresh is LoadState.Loading
+        }
 
-    LaunchedEffect(uiState.enableForYou) {
-        val targetPage =
-            when (initialTab) {
-                HomeTab.HOME -> 0
-                HomeTab.FOR_YOU -> 1
-            }
+    fun hasSyncFailed(tab: HomeTab): Boolean =
+        when (tab) {
+            HomeTab.BOOKMARKS -> uiState.bookmarksSyncFailed
+            else -> feedFor(tab).loadState.refresh is LoadState.Error
+        }
 
-        if (targetPage < pagerState.pageCount) {
+    fun refresh(tab: HomeTab) =
+        when (tab) {
+            HomeTab.BOOKMARKS -> onBookmarksRefresh()
+            else -> feedFor(tab).refresh()
+        }
+
+    fun retry(tab: HomeTab) =
+        when (tab) {
+            HomeTab.BOOKMARKS -> onBookmarksRefresh()
+            else -> feedFor(tab).retry()
+        }
+
+    // Apply initialTab only once, so returning to this screen keeps the restored pager page.
+    // Waits until the tab actually exists, since optional tabs appear once uiState loads.
+    var hasAppliedInitialTab by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(tabs) {
+        if (hasAppliedInitialTab) return@LaunchedEffect
+        val targetPage = tabs.indexOf(initialTab)
+        if (targetPage >= 0 && targetPage < pagerState.pageCount) {
             pagerState.scrollToPage(targetPage)
+            hasAppliedInitialTab = true
         }
     }
 
@@ -232,8 +271,8 @@ private fun HomeScreen(
         snapshotFlow { pagerState.currentPage }
             .drop(1)
             .collect { page ->
-                val tabName = if (page == 0) "home" else "for_you"
-                analytics.logNavigationAction("tab_switch", tabName)
+                val tab = currentTabs.getOrElse(page) { HomeTab.HOME }
+                analytics.logNavigationAction("tab_switch", tab.analyticsName)
             }
     }
 
@@ -241,7 +280,7 @@ private fun HomeScreen(
         contentWindowInsets = WindowInsets.safeDrawing,
         floatingActionButton = {
             AnimatedVisibility(
-                visible = pagerState.currentPage == 0,
+                visible = currentTab == HomeTab.HOME,
                 enter = scaleIn(),
                 exit = scaleOut(),
             ) {
@@ -268,7 +307,7 @@ private fun HomeScreen(
                                         analytics.logButtonClick("toolbar_tags")
                                         analytics.logSheetOpened("tags_sheet")
                                         showTagSheet.value = true
-                                    }
+                                    },
                                 ) {
                                     Icon(Icons.Filled.Tag, "Filter")
                                 }
@@ -278,7 +317,7 @@ private fun HomeScreen(
                                         analytics.logButtonClick("toolbar_authors")
                                         analytics.logSheetOpened("authors_sheet")
                                         showAuthorSheet.value = true
-                                    }
+                                    },
                                 ) {
                                     Icon(Icons.Filled.Person, "Filter")
                                 }
@@ -341,12 +380,15 @@ private fun HomeScreen(
                         modifier = Modifier.animateContentSize(),
                     ) {
                         AnimatedVisibility(
-                            visible = uiState.enableForYou,
+                            visible = tabs.size > 1,
                             enter = expandVertically() + fadeIn(),
                             exit = shrinkVertically() + fadeOut(),
                         ) {
-                            SecondaryTabRow(selectedTabIndex = pagerState.currentPage) {
-                                titles.forEachIndexed { index, title ->
+                            SecondaryTabRow(
+                                selectedTabIndex =
+                                    pagerState.currentPage.coerceIn(0, tabs.lastIndex),
+                            ) {
+                                tabs.forEachIndexed { index, tab ->
                                     Tab(
                                         selected = pagerState.currentPage == index,
                                         selectedContentColor = MaterialTheme.colorScheme.primary,
@@ -357,7 +399,7 @@ private fun HomeScreen(
                                         },
                                         text = {
                                             Text(
-                                                text = stringResource(title),
+                                                text = stringResource(tab.titleRes),
                                                 style = MaterialTheme.typography.titleSmall,
                                             )
                                         },
@@ -366,51 +408,30 @@ private fun HomeScreen(
                             }
                         }
 
-                        val showHomeError =
-                            pagerState.currentPage == 0 &&
-                                homeRefreshLoadState is LoadState.Error &&
-                                homeFeedAnnouncements.itemCount > 0
-
-                        val showForYouError =
-                            pagerState.currentPage == 1 &&
-                                forYouRefreshLoadState is LoadState.Error &&
-                                forYouAnnouncements.itemCount > 0
+                        val currentFeed = feedFor(currentTab)
+                        val showError = hasSyncFailed(currentTab) && currentFeed.itemCount > 0
 
                         AnimatedVisibility(
-                            visible = showHomeError || showForYouError,
+                            visible = showError,
                             enter = expandVertically() + fadeIn(),
                             exit = shrinkVertically() + fadeOut(),
                         ) {
                             AnimatedContent(
-                                targetState = pagerState.currentPage,
+                                targetState = currentTab,
                                 transitionSpec = {
                                     fadeIn() togetherWith
                                         fadeOut() using
                                         SizeTransform(clip = false)
                                 },
                                 label = "ErrorBannerTransition",
-                            ) { page ->
-                                when (page) {
-                                    0 -> {
-                                        IeeStatusBanner(
-                                            text = "Home Feed Sync Failed.",
-                                            icon = Icons.Default.CloudOff,
-                                            actionLabel = "Retry",
-                                            onActionClick = homeFeedAnnouncements::retry,
-                                            modifier = Modifier.fillMaxWidth().padding(8.dp),
-                                        )
-                                    }
-
-                                    1 -> {
-                                        IeeStatusBanner(
-                                            text = "For You Feed Sync Failed.",
-                                            icon = Icons.Default.CloudOff,
-                                            actionLabel = "Retry",
-                                            onActionClick = forYouAnnouncements::retry,
-                                            modifier = Modifier.fillMaxWidth().padding(8.dp),
-                                        )
-                                    }
-                                }
+                            ) { tab ->
+                                IeeStatusBanner(
+                                    text = tab.syncErrorText,
+                                    icon = Icons.Default.CloudOff,
+                                    actionLabel = "Retry",
+                                    onActionClick = { retry(tab) },
+                                    modifier = Modifier.fillMaxWidth().padding(8.dp),
+                                )
                             }
                         }
                     }
@@ -425,7 +446,7 @@ private fun HomeScreen(
                                 analytics.logButtonClick("sign_in_icon")
                                 context.launchSignIn()
                             }
-                        }
+                        },
                     ) {
                         Icon(
                             Icons.Default.AccountCircle,
@@ -439,7 +460,7 @@ private fun HomeScreen(
                         onClick = {
                             analytics.logButtonClick("settings_icon")
                             navigateToSettings()
-                        }
+                        },
                     ) {
                         Icon(
                             Icons.Default.Settings,
@@ -452,105 +473,65 @@ private fun HomeScreen(
         },
     ) { paddingValues ->
         Box(modifier = Modifier.fillMaxSize().padding(top = paddingValues.calculateTopPadding())) {
-            HorizontalPager(state = pagerState) { page ->
-                when (page) {
-                    0 -> {
-
-                        PullToRefreshBox(
-                            isRefreshing = homeRefreshLoadState is LoadState.Loading,
-                            state = homeFeedPullToRefreshState,
-                            onRefresh = {
-                                analytics.logNavigationAction("refresh_gesture", "home")
-                                vibrator.performHapticFeedback(HapticFeedbackType.GestureEnd)
-                                homeFeedAnnouncements.refresh()
-                            },
-                            indicator = {
-                                LoadingIndicator(
-                                    modifier = Modifier.align(Alignment.TopCenter),
-                                    state = homeFeedPullToRefreshState,
-                                    isRefreshing = homeRefreshLoadState is LoadState.Loading,
-                                )
-                            },
-                        ) {
-                            AnnouncementFeed(
-                                refreshEmptyText = stringResource(R.string.feed_empty),
-                                refreshLoadingText = stringResource(R.string.feed_placeholder),
-                                refreshErrorText = stringResource(R.string.error_generic),
-                                refreshRetryText = stringResource(R.string.action_retry),
-                                appendLoadingText = stringResource(R.string.feed_footer_loading),
-                                appendErrorText = stringResource(R.string.error_generic),
-                                appendErrorRetryText = stringResource(R.string.action_retry),
-                                endOfPaginationText = stringResource(R.string.feed_footer_finished),
-                                announcements = homeFeedAnnouncements,
-                                lazyListState = homeFeedLazyListState,
-                                scrollBehavior = searchScroll,
-                                onAnnouncementClick = { announcementId ->
-                                    analytics.logItemSelection(
-                                        announcementId.toString(),
-                                        "announcement",
-                                    )
-                                    navigateToAnnouncement(announcementId)
-                                },
-                                onAnnouncementLongClick = { announcementId ->
-                                    analytics.logAnnouncementShared(announcementId)
-                                    context.shareAnnouncement(announcementId)
-                                },
-                                contentPadding =
-                                    PaddingValues(bottom = paddingValues.calculateBottomPadding()),
-                            )
-                        }
+            HorizontalPager(
+                state = pagerState,
+                // Keyed by tab so page state follows the tab when tabs are added/removed.
+                key = { page -> tabs.getOrElse(page) { HomeTab.HOME }.name },
+            ) { page ->
+                val tab = tabs.getOrElse(page) { HomeTab.HOME }
+                val announcements = feedFor(tab)
+                val lazyListState =
+                    when (tab) {
+                        HomeTab.HOME -> homeFeedLazyListState
+                        HomeTab.FOR_YOU -> forYouLazyListState
+                        HomeTab.BOOKMARKS -> bookmarksLazyListState
                     }
+                val pullToRefreshState = rememberPullToRefreshState()
+                val isRefreshing = isRefreshing(tab)
 
-                    1 -> {
-                        PullToRefreshBox(
-                            isRefreshing = forYouRefreshLoadState is LoadState.Loading,
-                            state = forYouFeedPullToRefreshState,
-                            onRefresh = {
-                                analytics.logNavigationAction("refresh_gesture", "for_you")
-                                vibrator.performHapticFeedback(HapticFeedbackType.GestureEnd)
-                                forYouAnnouncements.refresh()
-                            },
-                            indicator = {
-                                LoadingIndicator(
-                                    modifier = Modifier.align(Alignment.TopCenter),
-                                    state = forYouFeedPullToRefreshState,
-                                    isRefreshing = forYouRefreshLoadState is LoadState.Loading,
-                                )
-                            },
-                            content = {
-                                AnnouncementFeed(
-                                    refreshEmptyText = stringResource(R.string.feed_empty),
-                                    refreshLoadingText = stringResource(R.string.feed_placeholder),
-                                    refreshErrorText = stringResource(R.string.error_generic),
-                                    refreshRetryText = stringResource(R.string.action_retry),
-                                    appendLoadingText =
-                                        stringResource(R.string.feed_footer_loading),
-                                    appendErrorText = stringResource(R.string.error_generic),
-                                    appendErrorRetryText = stringResource(R.string.action_retry),
-                                    endOfPaginationText =
-                                        stringResource(R.string.feed_footer_finished),
-                                    announcements = forYouAnnouncements,
-                                    lazyListState = forYouLazyListState,
-                                    scrollBehavior = searchScroll,
-                                    onAnnouncementClick = { announcementId ->
-                                        analytics.logItemSelection(
-                                            announcementId.toString(),
-                                            "announcement",
-                                        )
-                                        navigateToAnnouncement(announcementId)
-                                    },
-                                    onAnnouncementLongClick = { announcementId ->
-                                        analytics.logAnnouncementShared(announcementId)
-                                        context.shareAnnouncement(announcementId)
-                                    },
-                                    contentPadding =
-                                        PaddingValues(
-                                            bottom = paddingValues.calculateBottomPadding()
-                                        ),
-                                )
-                            },
+                PullToRefreshBox(
+                    isRefreshing = isRefreshing,
+                    state = pullToRefreshState,
+                    onRefresh = {
+                        analytics.logNavigationAction("refresh_gesture", tab.analyticsName)
+                        vibrator.performHapticFeedback(HapticFeedbackType.GestureEnd)
+                        refresh(tab)
+                    },
+                    indicator = {
+                        LoadingIndicator(
+                            modifier = Modifier.align(Alignment.TopCenter),
+                            state = pullToRefreshState,
+                            isRefreshing = isRefreshing,
                         )
-                    }
+                    },
+                ) {
+                    AnnouncementFeed(
+                        refreshEmptyText = stringResource(tab.emptyTextRes),
+                        refreshLoadingText = stringResource(R.string.feed_placeholder),
+                        refreshErrorText = stringResource(R.string.error_generic),
+                        refreshRetryText = stringResource(R.string.action_retry),
+                        appendLoadingText = stringResource(R.string.feed_footer_loading),
+                        appendErrorText = stringResource(R.string.error_generic),
+                        appendErrorRetryText = stringResource(R.string.action_retry),
+                        endOfPaginationText = stringResource(R.string.feed_footer_finished),
+                        announcements = announcements,
+                        bookmarkedAnnouncements = uiState.bookmarkedIds,
+                        lazyListState = lazyListState,
+                        scrollBehavior = searchScroll,
+                        onAnnouncementClick = { announcementId ->
+                            analytics.logItemSelection(
+                                announcementId.toString(),
+                                "announcement",
+                            )
+                            navigateToAnnouncement(announcementId)
+                        },
+                        onAnnouncementLongClick = { announcementId ->
+                            analytics.logAnnouncementShared(announcementId)
+                            context.shareAnnouncement(announcementId)
+                        },
+                        contentPadding =
+                            PaddingValues(bottom = paddingValues.calculateBottomPadding()),
+                    )
                 }
             }
         }
@@ -588,6 +569,40 @@ private fun HomeScreen(
         )
     }
 }
+
+@get:StringRes
+private val HomeTab.titleRes: Int
+    get() =
+        when (this) {
+            HomeTab.HOME -> R.string.home_feed_label
+            HomeTab.FOR_YOU -> R.string.for_you_feed_label
+            HomeTab.BOOKMARKS -> R.string.bookmarks_feed_label
+        }
+
+@get:StringRes
+private val HomeTab.emptyTextRes: Int
+    get() =
+        when (this) {
+            HomeTab.HOME,
+            HomeTab.FOR_YOU,
+            HomeTab.BOOKMARKS -> R.string.feed_empty
+        }
+
+private val HomeTab.analyticsName: String
+    get() =
+        when (this) {
+            HomeTab.HOME -> "home"
+            HomeTab.FOR_YOU -> "for_you"
+            HomeTab.BOOKMARKS -> "bookmarks"
+        }
+
+private val HomeTab.syncErrorText: String
+    get() =
+        when (this) {
+            HomeTab.HOME -> "Home Feed Sync Failed."
+            HomeTab.FOR_YOU -> "For You Feed Sync Failed."
+            HomeTab.BOOKMARKS -> "Bookmarks Sync Failed."
+        }
 
 @Composable
 private fun SignInDialog(
@@ -645,8 +660,10 @@ internal fun HomeScreenInitialLoadPreview() {
     val lazyItems = emptyFlow.collectAsLazyPagingItems()
     IeePreview {
         HomeScreen(
+            uiState = HomeUiState(enableForYou = true, enableBookmarks = true),
             homeFeedAnnouncements = lazyItems,
             forYouAnnouncements = lazyItems,
+            bookmarkAnnouncements = lazyItems,
         )
     }
 }

@@ -145,6 +145,7 @@ fun LazyListScope.searchBarQuickResults(
             date = item.date.toFormattedString(),
             content = remember(item.preview) { item.preview },
             isPinned = item.isPinned,
+            isBookmarked = false,
         )
     }
 }

@@ -34,8 +34,8 @@ interface AnnouncementDao {
     @Query(
         """
     SELECT announcemententity.* FROM announcemententity
-    WHERE title LIKE '%' || :query || '%'
-    OR preview LIKE '%' || :query || '%'
+    WHERE (:titleQuery = '' OR title LIKE '%' || :titleQuery || '%')
+    AND (:bodyQuery = '' OR preview LIKE '%' || :bodyQuery || '%')
     ORDER BY
     CASE WHEN :sortType = 'Priority' THEN 
         (CASE WHEN isPinned = 1 AND (pinnedUntil IS NULL OR pinnedUntil > strftime('%Y-%m-%d %H:%M', 'now', 'localtime')) THEN 1 ELSE 0 END)
@@ -44,11 +44,12 @@ interface AnnouncementDao {
     CASE WHEN :sortType = 'ASC' THEN updatedAt END ASC,
     CASE WHEN :sortType = 'DESC' THEN updatedAt END DESC
     LIMIT 5
-"""
+""",
     )
     fun getQuickSearchAnnouncements(
-        query: String,
-        sortType: SortType,
+        titleQuery: String = "",
+        bodyQuery: String = "",
+        sortType: SortType = SortType.DESC,
     ): Flow<List<AnnouncementPreviewRelation>>
 
     @Transaction
@@ -68,13 +69,32 @@ interface AnnouncementDao {
         CASE WHEN :sortType = 'Priority' THEN updatedAt END DESC,
         CASE WHEN :sortType = 'ASC' THEN updatedAt END ASC,
         CASE WHEN :sortType = 'DESC' THEN updatedAt END DESC
-    """
+    """,
     )
     fun getPagedAnnouncements(
         titleQuery: String = "",
         bodyQuery: String = "",
         tagIds: List<Int> = emptyList(),
         authorIds: List<Int> = emptyList(),
+        sortType: SortType = SortType.DESC,
+    ): PagingSource<Int, AnnouncementPreviewRelation>
+
+    @Transaction
+    @Query(
+        """
+        SELECT announcemententity.* FROM announcemententity
+        WHERE id IN (:ids)
+        ORDER BY
+            CASE WHEN :sortType = 'Priority' THEN
+            (CASE WHEN isPinned = 1 AND (pinnedUntil IS NULL OR pinnedUntil > strftime('%Y-%m-%d %H:%M', 'now', 'localtime')) THEN 1 ELSE 0 END)
+            END DESC,
+        CASE WHEN :sortType = 'Priority' THEN updatedAt END DESC,
+        CASE WHEN :sortType = 'ASC' THEN updatedAt END ASC,
+        CASE WHEN :sortType = 'DESC' THEN updatedAt END DESC
+    """,
+    )
+    fun getPagedAnnouncementsByIds(
+        ids: Set<Int>,
         sortType: SortType = SortType.DESC,
     ): PagingSource<Int, AnnouncementPreviewRelation>
 

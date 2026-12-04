@@ -14,7 +14,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Celebration
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -49,13 +48,13 @@ import com.kastik.apps.core.ui.extensions.toFormattedString
 import com.kastik.apps.core.ui.placeholder.LoadingContent
 import com.kastik.apps.core.ui.placeholder.StatusContent
 import kotlin.time.Clock
+import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flowOf
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AnnouncementFeed(
     refreshEmptyText: String,
@@ -67,6 +66,7 @@ fun AnnouncementFeed(
     appendErrorRetryText: String,
     endOfPaginationText: String,
     announcements: LazyPagingItems<Announcement>,
+    bookmarkedAnnouncements: PersistentList<Int>,
     modifier: Modifier = Modifier,
     lazyListState: LazyListState = rememberLazyListState(),
     scrollBehavior: SearchBarScrollBehavior =
@@ -215,6 +215,7 @@ fun AnnouncementFeed(
                                 fadeOutSpec = ieeListSpring(),
                                 placementSpec = ieeListSpring(),
                             ),
+                    isBookmarked = bookmarkedAnnouncements.contains(item.id),
                 )
             }
                 ?: AnnouncementCardShimmer(
@@ -224,7 +225,7 @@ fun AnnouncementFeed(
                                 fadeInSpec = ieeListSpring(),
                                 fadeOutSpec = ieeListSpring(),
                                 placementSpec = ieeListSpring(),
-                            )
+                            ),
                 )
         }
 
@@ -358,7 +359,7 @@ fun AnnouncementFeed(
                                             fadeInSpec = ieeListSpring(),
                                             fadeOutSpec = ieeListSpring(),
                                             placementSpec = ieeListSpring(),
-                                        )
+                                        ),
                             )
                         }
                     }
@@ -401,6 +402,7 @@ private fun AnnouncementFeedPreview() {
     IeePreview {
         AnnouncementFeed(
             announcements = lazyPagingItems,
+            bookmarkedAnnouncements = persistentListOf(sampleAnnouncements.first().id),
             refreshEmptyText = "",
             refreshLoadingText = "",
             refreshErrorText = "",

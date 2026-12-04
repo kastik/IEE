@@ -40,7 +40,7 @@ fun IeeSwitchRow(
                     onValueChange = { nextState ->
                         vibrator.performHapticFeedback(
                             if (nextState) HapticFeedbackType.ToggleOn
-                            else HapticFeedbackType.ToggleOff
+                            else HapticFeedbackType.ToggleOff,
                         )
                         onCheckedChange(nextState)
                     },
