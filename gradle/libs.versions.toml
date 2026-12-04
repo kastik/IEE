@@ -69,7 +69,7 @@ appcompat = "1.8.0"
 material = "1.14.0"
 
 coilCompose = "3.6.3"
-aboutLibraries = "15.2.0"
+aboutLibraries = "15.3.0"
 
 
 spotless = "8.10.4"
