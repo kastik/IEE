@@ -22,6 +22,7 @@ jobs:
         with:
           java-version: '21'
           distribution: 'jetbrains'
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
@@ -93,6 +94,7 @@ jobs:
         with:
           java-version: '21'
           distribution: 'jetbrains'
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
@@ -147,6 +149,7 @@ jobs:
         with:
           java-version: '21'
           distribution: 'jetbrains'
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
