@@ -18,6 +18,7 @@ import com.kastik.apps.core.model.sync.SyncStatus
 import com.kastik.apps.core.work.worker.AnnouncementAlertWorker
 import com.kastik.apps.core.work.worker.AnnouncementSyncWorker
 import com.kastik.apps.core.work.worker.AnnouncementSyncWorker.Companion.KEY_ANNOUNCEMENT_ID
+import com.kastik.apps.core.work.worker.BookmarksSyncWorker
 import com.kastik.apps.core.work.worker.StartupSyncWorker
 import com.kastik.apps.core.work.worker.SubscribeWorker
 import com.kastik.apps.core.work.worker.SubscribeWorker.Companion.KEY_TAG_IDS
@@ -36,6 +37,7 @@ internal class WorkSchedulerImpl @Inject constructor(@ApplicationContext context
         const val STARTUP_SYNC_WORK_NAME = "STARTUP_SYNC_WORK"
         const val SUBSCRIBE_TO_TAGS_WORK_NAME = "SUBSCRIBE_TO_TAGS_WORK"
         const val ANNOUNCEMENT_SYNC_WORK_NAME = "ANNOUNCEMENT_SYNC_WORK"
+        const val BOOKMARKS_SYNC_WORK_NAME = "BOOKMARKS_SYNC_WORK"
         const val ANNOUNCEMENT_REFRESH_WORK_NAME = "ANNOUNCEMENT_REFRESH_WORK"
     }
 
@@ -113,6 +115,28 @@ internal class WorkSchedulerImpl @Inject constructor(@ApplicationContext context
         )
     }
 
+    override fun scheduleBookmarksSync() {
+        val constraints =
+            Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
+
+        val syncBookmarksWorkRequest =
+            OneTimeWorkRequestBuilder<BookmarksSyncWorker>()
+                .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+                .setConstraints(constraints)
+                .setBackoffCriteria(
+                    backoffPolicy = BackoffPolicy.LINEAR,
+                    backoffDelay = WorkRequest.MIN_BACKOFF_MILLIS,
+                    timeUnit = TimeUnit.MILLISECONDS,
+                )
+                .build()
+
+        workManager.enqueueUniqueWork(
+            uniqueWorkName = BOOKMARKS_SYNC_WORK_NAME,
+            existingWorkPolicy = ExistingWorkPolicy.REPLACE,
+            request = syncBookmarksWorkRequest,
+        )
+    }
+
     override fun scheduleAnnouncementAlerts(intervalMinutes: Int) {
         val constraints =
             Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
@@ -146,6 +170,9 @@ internal class WorkSchedulerImpl @Inject constructor(@ApplicationContext context
     override val announcementSyncStatus: Flow<SyncStatus> =
         workManager.getWorkInfosForUniqueWorkFlow(ANNOUNCEMENT_SYNC_WORK_NAME).mapToSyncState()
 
+    override val bookmarksSyncStatus: Flow<SyncStatus> =
+        workManager.getWorkInfosForUniqueWorkFlow(BOOKMARKS_SYNC_WORK_NAME).mapToSyncState()
+
     override val announcementAlertsSyncStatus: Flow<SyncStatus> =
         workManager.getWorkInfosForUniqueWorkFlow(ANNOUNCEMENT_REFRESH_WORK_NAME).mapToSyncState()
 
@@ -159,6 +186,10 @@ internal class WorkSchedulerImpl @Inject constructor(@ApplicationContext context
 
     override fun cancelAnnouncementSync() {
         workManager.cancelUniqueWork(uniqueWorkName = ANNOUNCEMENT_SYNC_WORK_NAME)
+    }
+
+    override fun cancelBookmarksSync() {
+        workManager.cancelUniqueWork(uniqueWorkName = BOOKMARKS_SYNC_WORK_NAME)
     }
 
     override fun cancelAnnouncementAlerts() {

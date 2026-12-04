@@ -12,4 +12,7 @@
 
     <string name="sync_announcement_title">Syncing in progress</string>
     <string name="sync_announcement_body">Please wait…</string>
+
+    <string name="sync_bookmarks_title">Syncing in progress</string>
+    <string name="sync_bookmarks_body">Updating your bookmarks…</string>
 </resources>
