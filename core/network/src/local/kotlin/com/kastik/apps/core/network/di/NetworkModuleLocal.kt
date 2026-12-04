@@ -26,7 +26,7 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
 @Module
 @InstallIn(SingletonComponent::class)
 @SuppressLint("CustomX509TrustManager", "TrustAllX509TrustManager")
-internal interface NetworkModuleLocal {
+internal class NetworkModuleProduction {
     @Provides
     @Singleton
     @AuthenticatorAboardRetrofit
