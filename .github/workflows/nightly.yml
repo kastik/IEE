@@ -144,7 +144,7 @@ jobs:
   build-release:
     name: Bundle Release
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -171,5 +171,5 @@ jobs:
           ENCODED_STRING: ${{ secrets.RELEASE_KEYSTORE_FILE }}
         run: echo "$ENCODED_STRING" | base64 -d > app/release.jks
 
-      - name: Run Screenshot Tests
+      - name: Create Release Bundle
         run: ./gradlew bundleRelease
