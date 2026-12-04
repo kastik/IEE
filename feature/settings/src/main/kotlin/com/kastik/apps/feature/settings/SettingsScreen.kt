@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
@@ -43,10 +44,13 @@ import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -59,6 +63,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.kastik.apps.core.common.extensions.launchUrl
+import com.kastik.apps.core.designsystem.component.IeeDialog
 import com.kastik.apps.core.designsystem.component.IeeIconToolTip
 import com.kastik.apps.core.designsystem.component.IeePreview
 import com.kastik.apps.core.designsystem.component.IeeSliderThumbToolTip
@@ -81,7 +86,6 @@ import kotlin.math.roundToInt
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun SettingsRoute(
     navigateToLicenses: () -> Unit,
@@ -125,6 +129,8 @@ internal fun SettingsRoute(
                     setAnnouncementCheckIntervalMinutes =
                         viewModel::setAnnouncementCheckIntervalMinutes,
                     areNotificationsAllowed = state.areNotificationsAllowed,
+                    bookmarksCount = state.bookmarksCount,
+                    onClearBookmarks = viewModel::clearBookmarks,
                     navigateToLicenses = navigateToLicenses,
                 )
             }
@@ -137,7 +143,6 @@ private fun SettingsScreenLoading() {
     LoadingContent(modifier = Modifier.fillMaxSize())
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalPermissionsApi::class)
 @Composable
 private fun SettingsScreenSuccess(
     theme: Theme,
@@ -157,6 +162,8 @@ private fun SettingsScreenSuccess(
     isAnnouncementCheckIntervalAvailable: Boolean,
     setAnnouncementCheckIntervalMinutes: (Int) -> Unit = {},
     areNotificationsAllowed: Boolean,
+    bookmarksCount: Int,
+    onClearBookmarks: () -> Unit = {},
     navigateToLicenses: () -> Unit = {},
 ) {
 
@@ -171,6 +178,27 @@ private fun SettingsScreenSuccess(
             Log.e("SettingsScreenSuccess", "Something went wrong getting packagename", e)
             "Unknown"
         }
+    }
+
+    var showClearBookmarksDialog by rememberSaveable { mutableStateOf(false) }
+
+    if (showClearBookmarksDialog) {
+        IeeDialog(
+            icon = Icons.Default.DeleteSweep,
+            title = stringResource(R.string.clear_bookmarks_dialog_title),
+            text = stringResource(R.string.clear_bookmarks_dialog_body),
+            confirmText = stringResource(R.string.clear_bookmarks_dialog_confirm),
+            onConfirm = {
+                analytics.logButtonClick("dialog_clear_bookmarks_confirm")
+                onClearBookmarks()
+                showClearBookmarksDialog = false
+            },
+            dismissText = stringResource(R.string.clear_bookmarks_dialog_dismiss),
+            onDismiss = {
+                analytics.logButtonClick("dialog_clear_bookmarks_dismiss")
+                showClearBookmarksDialog = false
+            },
+        )
     }
 
     Scaffold(contentWindowInsets = WindowInsets()) { paddingValues ->
@@ -318,6 +346,39 @@ private fun SettingsScreenSuccess(
                         onSelected = { newSearchScope ->
                             onSearchScopeChange(newSearchScope)
                             analytics.logSearchScopePreferenceChanged(newSearchScope.name)
+                        },
+                    )
+                }
+            }
+
+            Text(
+                text = stringResource(R.string.title_bookmarks),
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            ElevatedCard(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(size = 20.dp),
+                colors =
+                    CardDefaults.elevatedCardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                    ),
+            ) {
+                Column {
+                    SettingActionRow(
+                        title = stringResource(R.string.clear_bookmarks_label),
+                        subtitle =
+                            if (bookmarksCount > 0)
+                                pluralStringResource(
+                                    R.plurals.clear_bookmarks_description,
+                                    bookmarksCount,
+                                    bookmarksCount,
+                                )
+                            else stringResource(R.string.clear_bookmarks_empty_description),
+                        enabled = bookmarksCount > 0,
+                        onClick = {
+                            analytics.logButtonClick("clear_bookmarks")
+                            showClearBookmarksDialog = true
                         },
                     )
                 }
@@ -656,6 +717,49 @@ internal fun SettingNavigationRow(
     }
 }
 
+@Composable
+private fun SettingActionRow(
+    title: String,
+    subtitle: String? = null,
+    icon: ImageVector? = null,
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier =
+            Modifier.clickable(enabled = enabled, onClick = onClick)
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                color =
+                    if (enabled) MaterialTheme.colorScheme.onSurface
+                    else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+            )
+            subtitle?.let{
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        icon?.let {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint =
+                    if (enabled) MaterialTheme.colorScheme.error
+                    else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+            )
+        }
+    }
+}
+
 @Preview
 @Composable
 internal fun SettingsScreenSuccessPreview() {
@@ -678,6 +782,7 @@ internal fun SettingsScreenSuccessPreview() {
             isAnnouncementCheckIntervalAvailable = true,
             setAnnouncementCheckIntervalMinutes = {},
             areNotificationsAllowed = true,
+            bookmarksCount = 3,
             navigateToLicenses = {},
         )
     }

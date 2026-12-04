@@ -18,5 +18,6 @@ internal sealed interface SettingsUiState {
         val announcementCheckIntervalMinutes: Int,
         val isAnnouncementCheckIntervalAvailable: Boolean,
         val areNotificationsAllowed: Boolean,
+        val bookmarksCount: Int,
     ) : SettingsUiState
 }

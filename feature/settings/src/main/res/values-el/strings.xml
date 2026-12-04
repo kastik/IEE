@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_feed_options">Ροή"</string>
+    <string name="title_bookmarks">Σελιδοδείκτες</string>
     <string name="title_search_options">Αναζήτηση</string>
     <string name="title_appearance">Εμφάνιση</string>
     <string name="title_notifications">Ειδοποιήσεις</string>
@@ -46,6 +47,17 @@
         <item quantity="other">Ώρες</item>
     </plurals>
     <string name="announcement_check_interval_minutes">λεπτά</string>
+
+    <string name="clear_bookmarks_label">Διαγραφή σελιδοδεικτών</string>
+    <string name="clear_bookmarks_empty_description">Δεν υπάρχουν αποθηκευμένες ανακοινώσεις</string>
+    <plurals name="clear_bookmarks_description">
+        <item quantity="one">%d αποθηκευμένη ανακοίνωση</item>
+        <item quantity="other">%d αποθηκευμένες ανακοινώσεις</item>
+    </plurals>
+    <string name="clear_bookmarks_dialog_title">Διαγραφή σελιδοδεικτών;</string>
+    <string name="clear_bookmarks_dialog_body">Όλες οι αποθηκευμένες ανακοινώσεις θα αφαιρεθούν.</string>
+    <string name="clear_bookmarks_dialog_confirm">Διαγραφή</string>
+    <string name="clear_bookmarks_dialog_dismiss">Ακύρωση</string>
 
     <string name="about_app_label">Εφαρμογή</string>
     <string name="about_app_description">Έκδοση</string>
