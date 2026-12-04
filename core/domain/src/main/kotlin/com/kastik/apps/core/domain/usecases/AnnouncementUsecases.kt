@@ -3,6 +3,7 @@ package com.kastik.apps.core.domain.usecases
 import androidx.paging.PagingData
 import com.kastik.apps.core.domain.repository.AnnouncementRepository
 import com.kastik.apps.core.domain.repository.AuthenticationRepository
+import com.kastik.apps.core.domain.repository.BookmarksRepository
 import com.kastik.apps.core.domain.repository.TagsRepository
 import com.kastik.apps.core.domain.repository.UserPreferencesRepository
 import com.kastik.apps.core.model.aboard.Announcement
@@ -98,6 +99,52 @@ constructor(
             }
 }
 
+class GetBookmarkedAnnouncementsUseCase
+@Inject
+constructor(
+    private val announcementRepository: AnnouncementRepository,
+    private val bookmarksRepository: BookmarksRepository,
+    private val userPreferencesRepository: UserPreferencesRepository,
+) {
+    private data class FilterParams(
+        val bookmarkedIds: List<Int>,
+        val sortType: SortType,
+    )
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    operator fun invoke(): Flow<PagingData<Announcement>> =
+        combine(
+                bookmarksRepository.bookmarkedIds,
+                userPreferencesRepository.userPreferences,
+            ) { bookmarkedIds, userPreferences ->
+                FilterParams(
+                    bookmarkedIds = bookmarkedIds,
+                    sortType = userPreferences.sortType,
+                )
+            }
+            .distinctUntilChanged()
+            .flatMapLatest { params ->
+                if (params.bookmarkedIds.isEmpty()) {
+                    flowOf(PagingData.empty())
+                } else {
+                    announcementRepository.getPagedAnnouncementsByIds(
+                        ids = params.bookmarkedIds,
+                        sortType = params.sortType,
+                    )
+                }
+            }
+}
+
+class SyncBookmarkedAnnouncementsUseCase
+@Inject
+constructor(
+    private val announcementRepository: AnnouncementRepository,
+    private val bookmarksRepository: BookmarksRepository,
+) {
+    suspend operator fun invoke(): Result<Unit, NetworkError> =
+        announcementRepository.syncAnnouncementWithIds(bookmarksRepository.bookmarkedIds.first())
+}
+
 class GetFilteredAnnouncementsUseCase
 @Inject
 constructor(
@@ -147,17 +194,33 @@ constructor(
     private val announcementRepository: AnnouncementRepository,
     private val userPreferencesRepository: UserPreferencesRepository,
 ) {
+    private data class QuickResultsParams(
+        val sortType: SortType,
+        val titleQuery: String,
+        val bodyQuery: String,
+    )
+
     @OptIn(ExperimentalCoroutinesApi::class)
     operator fun invoke(query: String) =
         userPreferencesRepository.userPreferences
             .map { userPreferences ->
-                userPreferences.sortType
+                QuickResultsParams(
+                    sortType = userPreferences.sortType,
+                    titleQuery =
+                        query.takeIf { userPreferences.searchScope.includesTitle }.orEmpty(),
+                    bodyQuery =
+                        query.takeIf { userPreferences.searchScope.includesBody }.orEmpty(),
+                )
             }
             .distinctUntilChanged()
-            .flatMapLatest { sortType ->
-                announcementRepository.getAnnouncementsQuickResults(sortType, query).map {
-                    it.toImmutableList()
-                }
+            .flatMapLatest { params ->
+                announcementRepository
+                    .getAnnouncementsQuickResults(
+                        sortType = params.sortType,
+                        titleQuery = params.titleQuery,
+                        bodyQuery = params.bodyQuery,
+                    )
+                    .map { it.toImmutableList() }
             }
 }
 

@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import androidx.paging.cachedIn
+import com.kastik.apps.core.domain.usecases.GetBookmarkUseCase
 import com.kastik.apps.core.domain.usecases.GetFilterOptionsUseCase
 import com.kastik.apps.core.domain.usecases.GetFilteredAnnouncementsUseCase
 import com.kastik.apps.core.domain.usecases.GetQuickResultsUseCase
@@ -17,10 +18,14 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -32,6 +37,7 @@ internal class SearchViewModel
 constructor(
     savedStateHandle: SavedStateHandle,
     getFilterOptionsUseCase: GetFilterOptionsUseCase,
+    getBookmarkUseCase: GetBookmarkUseCase,
     private val getQuickResultsUseCase: GetQuickResultsUseCase,
     private val getFilteredAnnouncementsUseCase: GetFilteredAnnouncementsUseCase,
 ) : ViewModel() {
@@ -41,10 +47,12 @@ constructor(
 
     private val _availableFilters = getFilterOptionsUseCase()
 
-    @OptIn(ExperimentalCoroutinesApi::class)
+    @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
     private val _quickSearchResultsState =
         snapshotFlow { searchBarTextFieldState.text }
-            .map { it.toString() }
+            .map { it.toString().trim() }
+            .debounce(300L)
+            .distinctUntilChanged()
             .flatMapLatest { query ->
                 getQuickResultsUseCase(query)
             }
@@ -75,11 +83,13 @@ constructor(
                 _availableFilters,
                 _activeFeedFilters,
                 _quickSearchResultsState,
-            ) { availableFilters, activeFilters, quickResults ->
+                getBookmarkUseCase(),
+            ) { availableFilters, activeFilters, quickResults, bookmarkedIds ->
                 SearchUiState(
                     availableFilters = availableFilters,
                     activeFilters = activeFilters,
                     quickResults = quickResults,
+                    bookmarkedIds = bookmarkedIds.toPersistentList(),
                 )
             }
             .stateIn(
