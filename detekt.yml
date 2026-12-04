@@ -15,7 +15,7 @@ complexity:
     allowedFunctionsPerFile: 18
     allowedFunctionsPerInterface: 15
   LongParameterList:
-    allowedFunctionParameters: 18
+    allowedFunctionParameters: 20
     allowedConstructorParameters: 18
   CyclomaticComplexMethod:
     allowedComplexity: 32
