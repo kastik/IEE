@@ -17,8 +17,8 @@ configure<ApplicationExtension> {
 
     defaultConfig {
         applicationId = "com.kastik.apps"
-        versionCode = 68
-        versionName = "2.5.0"
+        versionCode = 69
+        versionName = "2.5.1"
     }
 
     flavorDimensions += BuildDimensions.ENVIRONMENT
