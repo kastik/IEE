@@ -36,6 +36,7 @@ dependencies {
     implementation(project(":core:common"))
     implementation(project(":core:domain"))
     implementation(project(":core:datastore"))
+    implementation(project(":core:blockstore"))
     implementation(project(":core:database"))
     implementation(project(":core:network"))
     implementation(project(":core:model"))
@@ -43,6 +44,7 @@ dependencies {
 
     testImplementation(testFixtures(project(":core:crashlytics")))
     testImplementation(testFixtures(project(":core:datastore")))
+    testImplementation(testFixtures(project(":core:blockstore")))
     testImplementation(testFixtures(project(":core:database")))
     testImplementation(testFixtures(project(":core:network")))
     testImplementation(libs.androidx.paging.testing)

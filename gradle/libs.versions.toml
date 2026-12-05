@@ -64,6 +64,7 @@ crashlyticsGradle = "3.0.8"
 performanceGradle = "2.0.2"
 
 play-core = "2.0.2"
+playServicesAuthBlockstore = "16.4.0"
 
 appcompat = "1.8.0"
 material = "1.14.0"
@@ -90,6 +91,7 @@ androidx-lifecycle-process = { group = "androidx.lifecycle", name = "lifecycle-p
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coilCompose" }
 kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutines" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 kotlinx-collections-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "kotlinx-collections" }
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinxDatetime" }
@@ -136,6 +138,7 @@ firebase-config = { module = "com.google.firebase:firebase-config" }
 #Google Play
 play-review = { module = "com.google.android.play:review", version.ref = "play-core" }
 play-review-ktx = { module = "com.google.android.play:review-ktx", version.ref = "play-core" }
+play-services-auth-blockstore = { group = "com.google.android.gms", name = "play-services-auth-blockstore", version.ref = "playServicesAuthBlockstore" }
 
 #OSS Licenses
 aboutlibraries-core = { module = "com.mikepenz:aboutlibraries-core", version.ref = "aboutLibraries" }

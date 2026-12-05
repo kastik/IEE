@@ -5,18 +5,36 @@
         <include
             domain="file"
             path="datastore/user_prefs.pb" />
+        <include
+            domain="file"
+            path="datastore/bookmarks.pb" />
+        <include
+                domain="file"
+                path="datastore/onboard.pb" />
     </cloud-backup>
 
     <device-transfer>
         <include
             domain="file"
             path="datastore/user_prefs.pb" />
+        <include
+            domain="file"
+            path="datastore/bookmarks.pb" />
+        <include
+                domain="file"
+                path="datastore/onboard.pb" />
     </device-transfer>
 
     <cross-platform-transfer platform="ios">
         <include
             domain="file"
             path="datastore/user_prefs.pb" />
+        <include
+            domain="file"
+            path="datastore/bookmarks.pb" />
+        <include
+                domain="file"
+                path="datastore/onboard.pb" />
     </cross-platform-transfer>
 
 </data-extraction-rules>

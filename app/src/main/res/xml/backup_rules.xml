@@ -3,4 +3,10 @@
     <include
         domain="file"
         path="datastore/user_prefs.pb" />
+    <include
+        domain="file"
+        path="datastore/bookmarks.pb" />
+    <include
+        domain="file"
+        path="datastore/onboard.pb" />
 </full-backup-content>

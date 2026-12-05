@@ -5,6 +5,7 @@ import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import com.kastik.apps.core.common.di.ApplicationScope
 import com.kastik.apps.core.dev.tools.DevTools
+import com.kastik.apps.core.domain.usecases.RestoreSessionUseCase
 import com.kastik.apps.core.domain.usecases.TriggerSignOutOnStatusChangeUseCase
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
@@ -21,6 +22,8 @@ class IeeApplication : Application(), Configuration.Provider {
 
     @Inject lateinit var triggerSignOutOnStatusChangeUseCase: TriggerSignOutOnStatusChangeUseCase
 
+    @Inject lateinit var restoreSessionUseCase: RestoreSessionUseCase
+
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder().setWorkerFactory(workerFactory).build()
 
@@ -32,6 +35,10 @@ class IeeApplication : Application(), Configuration.Provider {
 
         applicationScope.launch {
             triggerSignOutOnStatusChangeUseCase()
+        }
+
+        applicationScope.launch {
+            restoreSessionUseCase()
         }
     }
 }

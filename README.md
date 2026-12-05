@@ -12,17 +12,17 @@ modern Android development practices, emphasizing modularization and clean archi
 
 ## 🛠 Tech Stack
 
-| Category         | Technology                |
-|------------------|---------------------------|
-| **Language**     | Kotlin                    |
-| **UI Toolkit**   | Jetpack Compose           |
-| **DI**           | Hilt                      |
-| **Architecture** | MVVM (Clean Architecture) |
-| **Design**       | Material You              |
-| **Networking**   | Retrofit / OkHttp         |
-| **Persistence**  | Room & DataStore          |
-| **Build System** | Gradle                    |
-| **CI/CD**        | GitHub Actions            |
+| Category         | Technology                    |
+|------------------|-------------------------------|
+| **Language**     | Kotlin                        |
+| **UI Toolkit**   | Jetpack Compose               |
+| **DI**           | Hilt                          |
+| **Architecture** | MVVM (Clean Architecture)     |
+| **Design**       | Material You                  |
+| **Networking**   | Retrofit / OkHttp             |
+| **Persistence**  | Room, DataStore & Block Store |
+| **Build System** | Gradle                        |
+| **CI/CD**        | GitHub Actions                |
 
 ## 🚀 Getting Started
 
@@ -58,6 +58,18 @@ The release signing configuration can be provided via `local.properties` or envi
 
 > **Note:** `local.properties` values take precedence over environment variables.
 
+## 🔐 Session Restore
+
+The Aboard access token is backed up with the
+[Block Store API](https://developer.android.com/identity/block-store), so users stay signed in after
+reinstalling the app or moving to a new device.
+
+* The backup follows token refreshes and is deleted on sign-out or when the server rejects the token.
+* It is only backed up to the cloud when end-to-end encryption is available (requires a device
+  screen lock); otherwise it is kept for device-to-device transfers only.
+* Block Store data lives outside the app's storage: clearing the app's storage, or reinstalling the
+  app while device backup is enabled, restores the session. Signing out removes it.
+
 ## 🧪 Tests
 
 The project uses the following testing libraries:
@@ -75,6 +87,7 @@ IEE/
 ├── build-logic/                  # Gradle Convention Plugins for build configuration
 ├── core/
 │   ├── analytics/                # Analytics reporting implementations
+│   ├── blockstore/               # Block Store backup of the session token
 │   ├── common/                   # Utility classes and extensions
 │   ├── config/                   # Remote/app configuration
 │   ├── crashlytics/              # Crashlytics integration

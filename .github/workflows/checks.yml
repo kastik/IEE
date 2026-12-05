@@ -100,7 +100,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Run Unit Tests
-        run: ./gradlew :core:data:testProductionDebugUnitTest :core:database:testDebugUnitTest :core:network:testProductionDebugUnitTest
+        run: ./gradlew :core:data:testProductionDebugUnitTest :core:database:testDebugUnitTest :core:network:testProductionDebugUnitTest :core:domain:testDebugUnitTest :core:blockstore:testDebugUnitTest
 
   screenshot-tests:
     name: Screenshot Tests
