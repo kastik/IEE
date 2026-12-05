@@ -2,9 +2,19 @@ package com.kastik.apps.core.crashlytics
 
 class FakeCrashlytics : Crashlytics {
 
-    override fun log(message: String) = Unit
+    val logs = mutableListOf<String>()
+    val recordedExceptions = mutableListOf<Throwable>()
+    val customKeys = mutableMapOf<String, String>()
 
-    override fun recordException(throwable: Throwable) = Unit
+    override fun log(message: String) {
+        logs += message
+    }
 
-    override fun setCustomKey(key: String, value: String) = Unit
+    override fun recordException(throwable: Throwable) {
+        recordedExceptions += throwable
+    }
+
+    override fun setCustomKey(key: String, value: String) {
+        customKeys[key] = value
+    }
 }
