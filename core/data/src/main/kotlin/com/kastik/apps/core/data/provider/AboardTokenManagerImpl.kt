@@ -11,8 +11,8 @@ import kotlinx.coroutines.flow.first
 class AboardTokenManagerImpl
 @Inject
 constructor(
-    val authenticationLocalDataSource: AuthenticationLocalDataSource,
     private val tokenBackupStore: TokenBackupStore,
+    private val authenticationLocalDataSource: AuthenticationLocalDataSource,
 ) : TokenManager {
 
     override suspend fun getToken(): String? =

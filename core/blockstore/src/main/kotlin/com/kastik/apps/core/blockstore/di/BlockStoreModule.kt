@@ -10,11 +10,11 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-abstract class BlockStoreModule {
+internal interface BlockStoreModule {
 
     @Binds
     @Singleton
-    abstract fun bindTokenBackupStore(
+    fun bindTokenBackupStore(
         impl: BlockStoreTokenBackupStoreImpl,
     ): TokenBackupStore
 }
