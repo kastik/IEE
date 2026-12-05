@@ -154,4 +154,4 @@ jobs:
         run: echo "$ENCODED_STRING" | base64 -d > app/release.jks
 
       - name: Create Release Bundle
-        run: ./gradlew bundleRelease
+        run: ./gradlew bundleProduction
