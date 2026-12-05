@@ -8,6 +8,7 @@ import com.kastik.apps.core.data.mappers.ProfileTest
 import com.kastik.apps.core.data.mappers.TagTest
 import com.kastik.apps.core.data.paging.AnnouncementRemoteMediatorIntegrationTest
 import com.kastik.apps.core.data.paging.AnnouncementRemoteMediatorTest
+import com.kastik.apps.core.data.provider.AboardTokenManagerImplTest
 import com.kastik.apps.core.data.repository.AnnouncementRepositoryImplTest
 import com.kastik.apps.core.data.repository.AuthenticationRepositoryImplTest
 import com.kastik.apps.core.data.repository.AuthorRepositoryImplTest
@@ -27,6 +28,7 @@ import org.junit.runners.Suite
     TagTest::class,
     AnnouncementRemoteMediatorTest::class,
     AnnouncementRemoteMediatorIntegrationTest::class,
+    AboardTokenManagerImplTest::class,
     AnnouncementRepositoryImplTest::class,
     AuthenticationRepositoryImplTest::class,
     AuthorRepositoryImplTest::class,
