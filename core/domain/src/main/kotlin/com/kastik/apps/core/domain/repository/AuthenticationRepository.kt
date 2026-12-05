@@ -9,5 +9,7 @@ interface AuthenticationRepository {
 
     suspend fun signIn(code: String): Result<Unit, NetworkError>
 
+    suspend fun restoreSessionFromBackup(): Result<Boolean, NetworkError>
+
     suspend fun signOut()
 }

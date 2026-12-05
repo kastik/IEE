@@ -51,6 +51,37 @@ constructor(
     }
 }
 
+class RestoreSessionUseCase
+@Inject
+constructor(
+    private val workScheduler: WorkScheduler,
+    private val tagsRepository: TagsRepository,
+    private val profileRepository: ProfileRepository,
+    private val authenticationRepository: AuthenticationRepository,
+    private val userPreferencesRepository: UserPreferencesRepository,
+) {
+    suspend operator fun invoke(): Result<Boolean, NetworkError> {
+        if (authenticationRepository.isSignedIn.first()) {
+            return Result.Success(false)
+        }
+
+        val restored = authenticationRepository.restoreSessionFromBackup()
+        if (restored is Result.Success && restored.data) {
+            coroutineScope {
+                val profileSync = async { profileRepository.syncProfile() }
+                val subscribedSync = async { tagsRepository.syncSubscribedTags() }
+                val announcementSync = async { tagsRepository.syncAnnouncementTags() }
+                val subscribableSync = async { tagsRepository.syncSubscribableTags() }
+                awaitAll(profileSync, subscribedSync, announcementSync, subscribableSync)
+            }
+
+            val interval = userPreferencesRepository.userPreferences.first().checkIntervalMinutes
+            workScheduler.scheduleAnnouncementAlerts(interval)
+        }
+        return restored
+    }
+}
+
 class SignOutUseCase
 @Inject
 constructor(
