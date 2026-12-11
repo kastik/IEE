@@ -13,7 +13,7 @@ kotlinxDatetime = "0.8.0"
 okhttp = "5.5.1"
 retrofit = "3.0.0"
 
-hiltAndroid = "2.60.1"
+hiltAndroid = "2.61"
 hiltCompiler = "1.4.0"
 
 activity = "1.13.0"
