@@ -32,7 +32,7 @@ jobs:
           - language: java-kotlin
             build-mode: manual
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up JDK 21
         if: matrix.build-mode == 'manual'
